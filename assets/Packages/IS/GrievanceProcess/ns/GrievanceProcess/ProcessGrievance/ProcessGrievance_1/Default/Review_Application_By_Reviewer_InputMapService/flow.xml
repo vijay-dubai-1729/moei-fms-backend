@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FLOW VERSION="3.0" CLEANUP="true">
+
+  <!-- nodes -->
+
+<INVOKE SERVICE="GrievanceProcess.ProcessGrievance.ProcessGrievance_1.Default:Review_Application_By_Reviewer_QueueTask">
+
+  <!-- nodes -->
+
+<MAP MODE="INPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY NAME="Link" FROM="/ProcessDoc;4;0;MOEITMS.documents.grievance:ProcessDoc" TO="/TaskData;2;0/ProcessDoc;2;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/Review Application By ReviewerInputEnv;4;0;pub.task:TaskQueueInfo" TO="/TaskQueueInfo;4;0;pub.task:TaskQueueInfo">
+</MAPCOPY>
+</MAP>
+</INVOKE>
+</FLOW>

@@ -1,0 +1,1138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FLOW VERSION="3.0" CLEANUP="true">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<INVOKE TIMEOUT="" SERVICE="MOEITMS.adapters.ticket:getTicketDetailsById" VALIDATE-IN="$none" VALIDATE-OUT="$none">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP MODE="INPUT">
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">getTicketDetailsByIdInput</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">getTicketDetailsByIdInput</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">overrideCredentials</value>
+            <value name="field_type">record</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+            <array name="rec_fields" type="record" depth="1">
+            </array>
+            <value name="modifiable">true</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">ticketNo</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+        </array>
+        <value name="modifiable">true</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">$connectionName</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="field_opt">true</value>
+        <value name="nillable">false</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_usereditable">true</value>
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">ticketNo</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <array name="field_options" type="value" depth="1">
+        </array>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_usereditable">true</value>
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">$connectionName</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="field_opt">true</value>
+        <array name="field_options" type="value" depth="1">
+        </array>
+        <value name="nillable">false</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/ticketNo;1;0" TO="/getTicketDetailsByIdInput;2;0/ticketNo;1;0">
+</MAPCOPY>
+</MAP>
+
+<MAP MODE="OUTPUT">
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">getTicketDetailsByIdInput</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">ticketNo</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+        </array>
+        <value name="modifiable">true</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_usereditable">true</value>
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">ticketNo</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <array name="field_options" type="value" depth="1">
+        </array>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_usereditable">true</value>
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">$connectionName</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="field_opt">true</value>
+        <array name="field_options" type="value" depth="1">
+        </array>
+        <value name="nillable">false</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">ticketDetails</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEITMS.documents.ticket:TicketDetails</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">getTicketDetailsByIdOutput</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">SQLStatement</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">results</value>
+            <value name="field_type">record</value>
+            <value name="field_dim">1</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+            <value name="is_soap_array_encoding_used">false</value>
+            <array name="rec_fields" type="record" depth="1">
+            </array>
+            <value name="modifiable">true</value>
+          </record>
+        </array>
+        <value name="modifiable">true</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">getTicketDetailsByIdOutput</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">getTicketDetailsByIdOutput</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">SQLStatement</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">results</value>
+            <value name="field_type">record</value>
+            <value name="field_dim">1</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+            <value name="is_soap_array_encoding_used">false</value>
+            <array name="rec_fields" type="record" depth="1">
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TICKET_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VEHICLE_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TICKET_DATETIME</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TICKET_NO_MOI</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_CATEGORY</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">FINE_AMOUNT</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_STATUS</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">PAYMENT_DATETIME</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">PAYMENT_STATUS</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">COLOR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">MAKER</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">MODEL</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">AXLES</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">DESCRIPTION</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_NAME_EN</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_NAME_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_ISSUE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VEH_TYPE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">CHASIS_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">YEAR_MFG</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">ENG_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">LOCATION_ID</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">COUNTRY</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">PLACE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">DIRECTION</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">ALTITUDE</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Long</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">HEADING</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Long</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">LATITUDE</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Double</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">LONGITUDE</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Double</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">LANE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">NAME</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_TYPE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">WEIGHT</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">IMAGE_NAMES</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_REF_ID</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">REF_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">REG_DATE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">REG_EXP_DATE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OPERATING_CARD_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OPERATING_CARD_STATUS</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Long</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OPERATING_LIC_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OPERATING_LIC_STATUS</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Long</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">CARD_ISSUE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">CARD_EXPIRY</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_TYPE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_STATUS</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_ACTIVITY</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">EMIRATE_EN</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">EMIRATE_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TL_EXPIRY</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">GRIEVANCE_STATE</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">FINAL_FINE_AMT</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OCR_STATUS</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OCR_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+            </array>
+            <value name="modifiable">true</value>
+          </record>
+        </array>
+        <value name="modifiable">true</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPDELETE FIELD="/getTicketDetailsByIdInput;2;0">
+</MAPDELETE>
+
+<MAPDELETE FIELD="/getTicketDetailsByIdOutput;2;0">
+</MAPDELETE>
+
+<MAPDELETE FIELD="/ticketNo;1;0">
+</MAPDELETE>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TICKET_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/ticketNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TICKET_DATETIME;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/ticketDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VEHICLE_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/plateNumber;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TICKET_NO_MOI;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/ticketNoMOI;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VIOLATION_CATEGORY;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/violationCategory;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/FINE_AMOUNT;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/fineAmount;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VIOLATION_STATUS;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/violationStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/DESCRIPTION;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/violationDescription;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VIOLATION_TYPE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/violationTypes;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/LOCATION_ID;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/locationId;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/COUNTRY;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/emirate;4;0;MOEITMS.documents:Emirate/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/PLACE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/place;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/DIRECTION;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/direction;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/LANE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/lane;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/NAME;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/name;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/ALTITUDE;3.7;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/altitude;3.7;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/HEADING;3.7;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/heading;3.7;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/LATITUDE;3.4;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/latitude;3.4;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/LONGITUDE;3.4;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/location;4;0;MOEITMS.documents.violation:Location/longitude;3.4;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_NAME_EN;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/companyNameEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_NAME_AR;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/companyNameAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/tradeLicNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/CHASIS_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/chassisNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/YEAR_MFG;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/manufactureYear;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/AXLES;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/noOfAxles;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/COLOR;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/color;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/MODEL;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/model;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/MAKER;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/maker;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/WEIGHT;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/netWeight;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/IMAGE_NAMES;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/imageInfo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VIOLATION_REF_ID;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/violationId;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/REF_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/refNumber;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/ENG_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/engineNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/PAYMENT_DATETIME;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/paymentDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/PAYMENT_STATUS;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/paymentStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OPERATING_CARD_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/operatingCardNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OPERATING_CARD_STATUS;3.7;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/cardStatus;3.7;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OPERATING_LIC_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/operatingLicNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/CARD_ISSUE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/issueDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/CARD_EXPIRY;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/expiryDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_TYPE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/tradingType;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_EXPIRY;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/expiryDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/EMIRATE_EN;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/emirate;4;0;MOEITMS.documents:Emirate/emirateEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/EMIRATE_AR;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/emirate;4;0;MOEITMS.documents:Emirate/emirateAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_ACTIVITY;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/activities;4;0;MOEITMS.documents:Activity/subActivity;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/REG_DATE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/regDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/REG_EXP_DATE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/regExpDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_ISSUE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/issueDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/TL_STATUS;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/licenseStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OPERATING_LIC_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opLic;4;0;MOEITMS.documents:OperatingLicense/licenseNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VEHICLE_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/plateNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/VEH_TYPE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/opCard;4;0;MOEITMS.documents:OperatingCard/vehicleType;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/GRIEVANCE_STATE;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/grievanceState;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/FINAL_FINE_AMT;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/finalFineAmount;1;0">
+</MAPCOPY>
+
+<MAPDELETE FIELD="/$connectionName;1;0">
+</MAPDELETE>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OCR_STATUS;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/occuranceStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OCR_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/occuranceNo;1;0">
+</MAPCOPY>
+</MAP>
+</INVOKE>
+</FLOW>
