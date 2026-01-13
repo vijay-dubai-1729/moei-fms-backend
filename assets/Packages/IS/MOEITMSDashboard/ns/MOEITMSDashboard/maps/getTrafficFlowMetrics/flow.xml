@@ -864,11 +864,17 @@
 <MAPCOPY FROM="/locations;1;0" TO="/locationId;1;0">
 </MAPCOPY>
 
+<MAPCOPY FROM="/startDate;1;0" TO="/fromDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/endDate;1;0" TO="/toDate;1;0">
+</MAPCOPY>
+
 <MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/staticSelectionId;1;0">
   <DATA ENCODING="XMLValues" I18N="true">
 
 <Values version="2.0">
-  <value name="xml">vt-wim-count</value>
+  <value name="xml">vt-byclass-tls2</value>
   <record name="type" javaclass="com.wm.util.Values">
     <value name="node_type">record</value>
     <value name="node_subtype">unknown</value>
@@ -891,12 +897,6 @@
 </Values>
 </DATA>
 </MAPSET>
-
-<MAPCOPY FROM="/startDate;1;0" TO="/fromDate;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/endDate;1;0" TO="/toDate;1;0">
-</MAPCOPY>
 </MAP>
 
 <MAP MODE="OUTPUT">

@@ -134,6 +134,7 @@ public final class javaService
 					HashMap<String, Object> directionInput = (HashMap<String, Object>) ((HashMap<String, Object>) place.get("directions")).get(String.valueOf(splittedLocation[2]));
 					locationOutput.put("id", directionInput.get("id"));
 					locationOutput.put("name", directionInput.get("name"));
+					locationOutput.put("direction", ((HashMap<String, String>) directionInput.get("descriptions")).get("direction"));
 					locationOutput.put("place", String.valueOf(((HashMap<String, Object>) place.get("descriptions")).get("place")));
 					
 					HashMap<String, String> geoLocation = new HashMap<String, String>();
