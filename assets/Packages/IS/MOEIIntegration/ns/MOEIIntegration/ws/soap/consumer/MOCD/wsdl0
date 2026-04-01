@@ -1,0 +1,150 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="https://webserver.msa.gov.ae/disabledtest/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="https://webserver.msa.gov.ae/disabledtest/">
+<wsdl:documentation>This service provides the Disability related details of the constituents registered with MOCD</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="https://webserver.msa.gov.ae/disabledtest/">
+            <s:element name="getDisabilityInfo">
+              <s:complexType>
+                <s:sequence>
+                  <s:element maxOccurs="1" minOccurs="0" name="parameters" type="tns:DisabilityParameterModel"/>
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:complexType name="DisabilityParameterModel">
+              <s:sequence>
+                <s:element maxOccurs="1" minOccurs="0" name="EmiratesId" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabledCardNo" type="s:string"/>
+              </s:sequence>
+            </s:complexType>
+            <s:element name="getDisabilityInfoResponse">
+              <s:complexType>
+                <s:sequence>
+                  <s:element maxOccurs="1" minOccurs="0" name="getDisabilityInfoResult" type="tns:DisabilityInformationModel"/>
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:complexType name="DisabilityInformationModel">
+              <s:sequence>
+                <s:element maxOccurs="1" minOccurs="1" name="ReportDate" type="s:dateTime"/>
+                <s:element maxOccurs="1" minOccurs="1" name="CardIssueDate" type="s:dateTime"/>
+                <s:element maxOccurs="1" minOccurs="1" name="CardExpiryDate" type="s:dateTime"/>
+                <s:element maxOccurs="1" minOccurs="1" name="DateOfBirth" type="s:dateTime"/>
+                <s:element maxOccurs="1" minOccurs="1" name="ResidenceExpiryDate" type="s:dateTime"/>
+                <s:element maxOccurs="1" minOccurs="1" name="IsStudent" type="s:boolean"/>
+                <s:element maxOccurs="1" minOccurs="1" name="HasJob" type="s:boolean"/>
+                <s:element maxOccurs="1" minOccurs="1" name="CanLiveAlone" type="s:boolean"/>
+                <s:element maxOccurs="1" minOccurs="1" name="NeedSupporter" type="s:boolean"/>
+                <s:element maxOccurs="1" minOccurs="0" name="CountryCode" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="OrganizationTitleAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="OrganizationTitleEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="RequestTypeAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="RequestTypeEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="EmirateTitleAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="EmirateTitleEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="CountryNameEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="CountryNameAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="GenderTitleAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="GenderTitleEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="UID" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="POBox" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="YCoord" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="XCoord" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="MakaniNo" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="Company" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="Email" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="MobileNo" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="PhoneNo" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="Address" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="GrandfatherNameAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FamilyNameAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FatherNameAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FirstNameAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="GrandfatherNameEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FamilyNameEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FatherNameEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="FirstNameEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="InstituteTypeNameAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="InstituteTypeNameEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabledCardNo" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityTypeAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityTypeEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="SupportingEquipmentAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="SupportingEquipmentEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DiagnosisAuthorityAR" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DiagnosisAuthorityEN" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DiagnosisInformation" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="IdentificationNo" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityCenterTitleAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityCenterTitleEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityLevelTitleEn" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="DisabilityLevelTitleAr" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="ReportIssuedBy" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="Speciality" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="1" name="DisabilityTypeId" type="s:int"/>
+                <s:element maxOccurs="1" minOccurs="1" name="CountryId" type="s:int"/>
+                <s:element maxOccurs="1" minOccurs="0" name="ResponseStatus" type="tns:ResponseStatusModel"/>
+              </s:sequence>
+            </s:complexType>
+            <s:complexType name="ResponseStatusModel">
+              <s:sequence>
+                <s:element maxOccurs="1" minOccurs="0" name="ResponseCode" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="ResponseTitle" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="ResponseDescription" type="s:string"/>
+              </s:sequence>
+            </s:complexType>
+            <s:element name="disabilityInformationHeader" type="tns:disabilityInformationHeader"/>
+            <s:complexType name="disabilityInformationHeader">
+              <s:sequence>
+                <s:element maxOccurs="1" minOccurs="1" name="entityName" nillable="true" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="1" name="transactionId" nillable="true" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="emirate" type="s:string"/>
+                <s:element maxOccurs="1" minOccurs="0" name="entityType" type="s:string"/>
+              </s:sequence>
+              <s:anyAttribute/>
+            </s:complexType>
+          </s:schema>
+  </wsdl:types>
+  <wsdl:message name="getDisabilityInfodisabilityInformationHeader">
+    <wsdl:part name="disabilityInformationHeader" element="tns:disabilityInformationHeader">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDisabilityInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:getDisabilityInfoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDisabilityInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:getDisabilityInfo">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="disabilityInformationSoap">
+    <wsdl:operation name="getDisabilityInfo">
+      <wsdl:input message="tns:getDisabilityInfoSoapIn">
+    </wsdl:input>
+      <wsdl:output message="tns:getDisabilityInfoSoapOut">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="disabilityInformationSoap" type="tns:disabilityInformationSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDisabilityInfo">
+      <soap:operation soapAction="https://webserver.msa.gov.ae/disabledtest/getDisabilityInfo" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+        <soap:header message="tns:getDisabilityInfodisabilityInformationHeader" part="disabilityInformationHeader" use="literal">
+        </soap:header>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+        <soap:header message="tns:getDisabilityInfodisabilityInformationHeader" part="disabilityInformationHeader" use="literal">
+        </soap:header>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="disabilityInformation">
+    <wsdl:port name="disabilityInformationsoaphttps2" binding="tns:disabilityInformationSoap">
+      <soap:address location="https://integrate-test.gsb.government.net.ae/ws/disabilityInformation/1.0"/>
+    </wsdl:port>
+    <wsdl:port name="disabilityInformationsoaphttps" binding="tns:disabilityInformationSoap">
+      <soap:address location="https://integrate-test.gsb.government.net.ae/ws/disabilityInformation.disabilityInformationsoaphttps/1.0"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

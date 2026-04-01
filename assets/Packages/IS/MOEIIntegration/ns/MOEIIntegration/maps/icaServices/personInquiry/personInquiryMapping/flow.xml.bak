@@ -1,0 +1,1237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FLOW VERSION="3.0" CLEANUP="true">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<BRANCH TIMEOUT="" SWITCH="/personInquiry/pis:personProfile">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<SEQUENCE NAME="/[^ ]/" TIMEOUT="" EXIT-ON="FAILURE">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP TIMEOUT="" MODE="STANDALONE">
+  <COMMENT>=== mapping personDetails ===</COMMENT>
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:UN;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/UN;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:cardSerialNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/cardSerialNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:familyBookNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/familyBookNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:familyBookStartDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/familyBookStartDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:familyBookCreateDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/familyBookCreatedDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:citizenshipStartDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/citizenshipStartDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:edbarahNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/edbarahNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:familyBookRelation;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/familyBookRelation;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:pr_portrait;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/pr_portrait;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:portrait;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/portrait;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:signature;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/signature;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:fingerprintAvailable;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/fingerprintAvailable;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:violatorStatus;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/violatorStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:violationDays;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/violationDays;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:criminalStatus;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/criminalStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:adPrivileges;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/adPrivileges;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthPlaceArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthPlaceArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:nationality;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/nationality;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:nationality;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/nationality;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:nationality;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/nationality;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:title;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/title;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:title;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/title;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:title;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/title;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:gender;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/gender;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:gender;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/gender;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:gender;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/gender;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthPlaceEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthPlaceEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCertificateNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCertificateNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:identityCard;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_IdentityCardType/pis:IDN;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/identityCard;4;0;MOEIIntegration.documents.icaServices.personInquiry:IdentityCard/IDN;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:identityCard;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_IdentityCardType/pis:IDNBackNumber;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/identityCard;4;0;MOEIIntegration.documents.icaServices.personInquiry:IdentityCard/IDNBackNumber;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:identityCard;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_IdentityCardType/pis:issueDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/identityCard;4;0;MOEIIntegration.documents.icaServices.personInquiry:IdentityCard/issueDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:identityCard;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_IdentityCardType/pis:expiryDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/identityCard;4;0;MOEIIntegration.documents.icaServices.personInquiry:IdentityCard/expiryDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:khulasitQaidNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/khulasitQaidNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:firstNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/firstNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:firstNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/firstNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:secondNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/secondNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:secondNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/secondNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:thirdNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/thirdNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:thirdNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/thirdNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:fourthNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/fourthNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:fourthNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/fourthNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:fullNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/fullNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:fullNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/fullNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:familyNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/familyNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:familyNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/familyNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:clanNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/clanNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:clanNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/clanNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:tribe;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/tribe;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:tribe;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/tribe;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personName;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonNameType/pis:tribe;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personName;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonName/tribe;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCountry;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCountry;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCountry;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthEmirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthEmirate;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthEmirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthEmirate;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthEmirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthEmirate;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCity;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCity;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCity;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCity;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthCity;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthCity;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:maritalStatus;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/maritalStatus;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:maritalStatus;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/maritalStatus;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:maritalStatus;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/maritalStatus;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:religion;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/religion;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:religion;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/religion;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:religion;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/religion;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:companyTypeCode;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/companyTypeCode;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:companyCode;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/companyCode;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:companyAr;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/companyAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:companyEn;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/companyEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:motherNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/motherNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:motherNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/motherNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:motherFirstNameArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/motherFirstNameArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:motherFirstNameEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/motherFirstNameEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:passportNo;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/passportNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:passportType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/passportType;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:passportType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/passportType;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:passportType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/passportType;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:expiryDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/expiryDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:issueCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/issueCountry;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:issueCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/issueCountry;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:issueCountry;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/issueCountry;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:country;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/country;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:country;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/country;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:country;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/country;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:academyName;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/academyName;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:specialization;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/specialization;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:specialization;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/specialization;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:specialization;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/specialization;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:grade;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/grade;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:qualification;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_QualificationType/pis:qualificationDate;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/qualification;4;0;MOEIIntegration.documents.icaServices.personInquiry:Qualification/qualificationDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personType;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personType;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personType;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personType;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:personClassification;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/personClassification;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:occupation;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/occupation;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:occupation;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/occupation;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:occupation;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/occupation;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPINVOKE SERVICE="pub.date:dateTimeFormat" VALIDATE-IN="$none" VALIDATE-OUT="$none" INVOKE-ORDER="0">
+
+  <!-- nodes -->
+
+<MAP MODE="INVOKEINPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:issueDate;1;0" TO="/inString;1;0">
+</MAPCOPY>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/newPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-MM-dd</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">newPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/currentPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-mm-dd'T'hh:mm:ss</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">currentPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+</MAP>
+
+<MAP MODE="INVOKEOUTPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/value;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/issueDate;1;0">
+</MAPCOPY>
+</MAP>
+</MAPINVOKE>
+
+<MAPINVOKE SERVICE="pub.date:dateTimeFormat" VALIDATE-IN="$none" VALIDATE-OUT="$none" INVOKE-ORDER="0">
+
+  <!-- nodes -->
+
+<MAP MODE="INVOKEINPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:expiryDate;1;0" TO="/inString;1;0">
+</MAPCOPY>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/newPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-MM-dd</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">newPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/currentPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-mm-dd'T'hh:mm:ss</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">currentPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+</MAP>
+
+<MAP MODE="INVOKEOUTPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/value;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/expiryDate;1;0">
+</MAPCOPY>
+</MAP>
+</MAPINVOKE>
+</MAP>
+
+<BRANCH TIMEOUT="" SWITCH="/personInquiry/pis:personProfile/pis:passport/pis:issueDate">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP NAME="/[^ ]/" TIMEOUT="" MODE="STANDALONE">
+  <COMMENT></COMMENT>
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPINVOKE SERVICE="pub.date:dateTimeFormat" VALIDATE-IN="$none" VALIDATE-OUT="$none" INVOKE-ORDER="0">
+
+  <!-- nodes -->
+
+<MAP MODE="INVOKEINPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:passport;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PassportType/pis:issueDate;1;0" TO="/inString;1;0">
+</MAPCOPY>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/currentPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-mm-dd'T'hh:mm:ss</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">currentPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+</MAP>
+
+<MAP MODE="INVOKEOUTPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/value;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/passport;4;0;MOEIIntegration.documents.icaServices.personInquiry:Passport/issueDate;1;0">
+</MAPCOPY>
+</MAP>
+</MAPINVOKE>
+</MAP>
+</BRANCH>
+
+<BRANCH TIMEOUT="" SWITCH="/personInquiry/pis:personProfile/pis:birthDate">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP NAME="/[^ ]/" TIMEOUT="" MODE="STANDALONE">
+  <COMMENT>=== mapping birthDate ===</COMMENT>
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPINVOKE SERVICE="pub.date:dateTimeFormat" VALIDATE-IN="$none" VALIDATE-OUT="$none" INVOKE-ORDER="0">
+
+  <!-- nodes -->
+
+<MAP MODE="INVOKEINPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:birthDate;1;0" TO="/inString;1;0">
+</MAPCOPY>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/newPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-MM-dd</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">newPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+
+<MAPSET NAME="Setter" OVERWRITE="true" VARIABLES="false" GLOBALVARIABLES="false" FIELD="/currentPattern;1;0">
+  <DATA ENCODING="XMLValues" I18N="true">
+
+<Values version="2.0">
+  <value name="xml">yyyy-mm-dd'T'hh:mm:ss</value>
+  <record name="type" javaclass="com.wm.util.Values">
+    <value name="node_type">field</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_name">currentPattern</value>
+    <value name="field_type">string</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+  </record>
+</Values>
+</DATA>
+</MAPSET>
+</MAP>
+
+<MAP MODE="INVOKEOUTPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/value;1;0" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/birthDate;1;0">
+</MAPCOPY>
+</MAP>
+</MAPINVOKE>
+</MAP>
+</BRANCH>
+
+<BRANCH TIMEOUT="" SWITCH="/personInquiry/pis:personProfile/pis:addresses">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<SEQUENCE NAME="/[^ ]/" TIMEOUT="" EXIT-ON="FAILURE">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<LOOP TIMEOUT="" IN-ARRAY="/personInquiry/pis:personProfile/pis:addresses/pis:address">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<BRANCH TIMEOUT="" SWITCH="/personInquiry/pis:personProfile/pis:addresses/pis:address/pis:localAddress">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP NAME="/[^ ]/" TIMEOUT="" MODE="STANDALONE">
+  <COMMENT></COMMENT>
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">address</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">1</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="is_soap_array_encoding_used">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:Address</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">unknown</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">$iteration</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:emirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/emirate;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:emirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/emirate;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:emirate;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/emirate;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:city;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/city;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:city;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/city;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:city;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/city;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:area;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/area;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:area;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/area;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:area;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/area;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:street;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:id;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/street;4;0;MOEIIntegration.documents.icaServices:Common/id;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:street;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionArabic;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/street;4;0;MOEIIntegration.documents.icaServices:Common/descriptionArabic;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:street;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_DetailType/pis:descriptionEnglish;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/street;4;0;MOEIIntegration.documents.icaServices:Common/descriptionEnglish;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:buildingNumber;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/buildingNumber;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:building;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/building;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:poboxNo;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/poboxNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:mobileNo;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/mobileNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:secondMobileNo;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/secondMobileNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:homePhone;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/homePhone;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:workPhone;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/workPhone;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:fax;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/fax;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personInquiry;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes/pis:personProfile;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_PersonProfileType/pis:addresses;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressesType/pis:address;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_AddressType/pis:localAddress;4;0;MOEIIntegration.ws.soap.consumer.ICP_.docTypes:docTypeRef_pis_LocalAddressType/pis:emailAddress;1;0" TO="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address/localAddress;4;0;MOEIIntegration.documents.icaServices.personInquiry:LocalAddress/emailAddress;1;0">
+</MAPCOPY>
+</MAP>
+</BRANCH>
+
+<MAP TIMEOUT="" MODE="STANDALONE">
+  <COMMENT>=== appending Address ===</COMMENT>
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">personInquiry</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonalInquirySoapRes</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">personProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:PersonProfile</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">address</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">1</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="is_soap_array_encoding_used">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.icaServices.personInquiry:Address</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">unknown</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">$iteration</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPINVOKE SERVICE="pub.list:appendToDocumentList" VALIDATE-IN="$none" VALIDATE-OUT="$none" INVOKE-ORDER="0">
+
+  <!-- nodes -->
+
+<MAP MODE="INVOKEINPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address" TO="/fromList;2;1">
+</MAPCOPY>
+
+<MAPCOPY FROM="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/addresses;2;0/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address" TO="/toList;2;1">
+</MAPCOPY>
+</MAP>
+
+<MAP MODE="INVOKEOUTPUT">
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/toList;2;1" TO="/personProfile;4;0;MOEIIntegration.documents.icaServices.personInquiry:PersonProfile/personProfile;2;0/addresses;2;0/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address">
+</MAPCOPY>
+</MAP>
+</MAPINVOKE>
+
+<MAPDELETE FIELD="/address;4;1;MOEIIntegration.documents.icaServices.personInquiry:Address">
+</MAPDELETE>
+</MAP>
+</LOOP>
+</SEQUENCE>
+</BRANCH>
+</SEQUENCE>
+</BRANCH>
+</FLOW>

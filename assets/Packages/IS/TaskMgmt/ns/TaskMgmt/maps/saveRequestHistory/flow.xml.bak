@@ -553,17 +553,22 @@
 
   <!-- nodes -->
 
-<INVOKE NAME="/[^ ]/" TIMEOUT="" SERVICE="Notifications.maps:sendEmail" VALIDATE-IN="$none" VALIDATE-OUT="$none">
-  <COMMENT></COMMENT>
-</INVOKE>
-</BRANCH>
-
-<BRANCH TIMEOUT="" SWITCH="/request/smsNotifId">
+<INVOKE NAME="/[^ ]/" TIMEOUT="" SERVICE="Notifications.maps:sendEmail" VALIDATE-IN="$none" VALIDATE-OUT="$none" DISABLED="true">
   <COMMENT></COMMENT>
 
   <!-- nodes -->
 
-<INVOKE NAME="/[^ ]/" TIMEOUT="" SERVICE="Notifications.maps:sendSMS" VALIDATE-IN="$none" VALIDATE-OUT="$none">
+<MAP MODE="INPUT">
+</MAP>
+</INVOKE>
+</BRANCH>
+
+<BRANCH TIMEOUT="" SWITCH="/request/smsNotifId" DISABLED="true">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<INVOKE NAME="/[^ ]/" TIMEOUT="" SERVICE="Notifications.maps:sendSMS" VALIDATE-IN="$none" VALIDATE-OUT="$none" DISABLED="true">
   <COMMENT></COMMENT>
 
   <!-- nodes -->

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="node_type">webServiceDescriptor</value>
+  <value name="node_subtype">unknown</value>
+  <value name="node_nsName">MOEIIntegration.ws.soap.consumer:SOEMember</value>
+  <value name="node_pkg">MOEIIntegration</value>
+  <value name="is_public">false</value>
+  <Boolean name="inbound">false</Boolean>
+  <Boolean name="WSICompliant">false</Boolean>
+  <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+  <value name="targetNamespace">http://SOE_Membership.ae/</value>
+  <Boolean name="attachmentEnabled">false</Boolean>
+  <number name="mtomThreshold" type="Integer">0</number>
+  <array name="externalWSDLSources" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="contextURI">http://localhost:5555/</value>
+      <value name="locationURI">MOEIIntegration.ws.soap.consumer.SOEMember?wsdl=wsdl0</value>
+      <null name="source"/>
+      <number name="type" type="Integer">1</number>
+    </record>
+  </array>
+  <value name="externalWSDLURL">file:/C:/Users/tsmeapi.svcadmin/Downloads/EXT_SOEMember_TP.wsdl</value>
+  <value name="WSDLURL">http://moei-test-bpms.mopwdxb.local:5555/ws/MOEIIntegration.ws.soap.consumer:SOEMember?WSDL</value>
+  <value name="definitionName">SOEMember</value>
+  <value name="version">V_10_15</value>
+  <value name="schemaDomain">4642887f070c46fd88a79de172408638</value>
+  <Boolean name="rawArray">true</Boolean>
+  <array name="handlerList" type="record" depth="1">
+  </array>
+  <array name="binderList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">SOE_MembershipSoap</value>
+      <value name="portAddress"> http://stg-udp.moei.gov.ae/api/gateway/EXT_SOEMember_TP/1.0</value>
+      <value name="bindingName">SOE_MembershipSoap</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">SOE_MembershipSoap</value>
+      <value name="portTypeName">SOE_MembershipSoap</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://SOE_Membership.ae/GetMemberInformation">GetMemberInformation</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">SOE_MembershipSoap_1</value>
+      <value name="portAddress"> http://stg-udp.moei.gov.ae/ws/EXT_SOEMember_TP.SOE_MembershipSoap/1.0</value>
+      <value name="bindingName">SOE_MembershipSoap</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">SOE_MembershipSoap2</value>
+      <value name="portTypeName">SOE_MembershipSoap</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://SOE_Membership.ae/GetMemberInformation">GetMemberInformation</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">SOE_MembershipSoap_2</value>
+      <value name="portAddress"> http://stg-udp.moei.gov.ae/ws/EXT_SOEMember_TP/1.0</value>
+      <value name="bindingName">SOE_MembershipSoap</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">SOE_MembershipSoap3</value>
+      <value name="portTypeName">SOE_MembershipSoap</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://SOE_Membership.ae/GetMemberInformation">GetMemberInformation</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+  </array>
+  <array name="operationList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetMemberInformation</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.SOEMember_.connectors:SOE_MembershipSoap_GetMemberInformation</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">GetMemberInformationLogin</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:GetMemberInformationLogin</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:GetMemberInformationLogin</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <null name="role"/>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://SOE_Membership.ae/:SOE_MembershipSoap_GetMemberInformation_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:SOE_MembershipSoap_GetMemberInformation_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:SOE_MembershipSoap_GetMemberInformation_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://SOE_Membership.ae/:SOE_MembershipSoap_GetMemberInformation_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:SOE_MembershipSoap_GetMemberInformation_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.SOEMember_.docTypes:SOE_MembershipSoap_GetMemberInformation_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+  </array>
+  <record name="namespaces" javaclass="com.wm.util.Values">
+    <value name="s">http://www.w3.org/2001/XMLSchema</value>
+    <value name="wsdl">http://schemas.xmlsoap.org/wsdl/</value>
+    <value name="mime">http://schemas.xmlsoap.org/wsdl/mime/</value>
+    <value name="tns">http://SOE_Membership.ae/</value>
+    <value name="http">http://schemas.xmlsoap.org/wsdl/http/</value>
+    <value name="tm">http://microsoft.com/wsdl/mime/textMatching/</value>
+    <value name="soap12">http://schemas.xmlsoap.org/wsdl/soap12/</value>
+    <value name="soap">http://schemas.xmlsoap.org/wsdl/soap/</value>
+    <value name="soapenc">http://schemas.xmlsoap.org/soap/encoding/</value>
+  </record>
+  <Boolean name="HeadersInPipelineEnabled">false</Boolean>
+  <Boolean name="validateSOAPResponse">true</Boolean>
+  <Boolean name="validateSchemaUsingXerces">true</Boolean>
+  <Boolean name="enableCompatibility">false</Boolean>
+  <Boolean name="omitXSDAny">true</Boolean>
+  <record name="userDefinedURIReferencePrefixes" javaclass="com.wm.util.Values">
+  </record>
+  <Boolean name="registerDoctypes">true</Boolean>
+  <Boolean name="allTypes">false</Boolean>
+  <Boolean name="generateXOPObjectForBase64Binary">false</Boolean>
+  <value name="originURI">file://C:\Users\tsmeapi.svcadmin\Downloads\EXT_SOEMember_TP.wsdl</value>
+  <value name="modifiable">false</value>
+  <value name="externalServiceName">{http://SOE_Membership.ae/}EXT_SOEMember_TP</value>
+  <null name="policyAttachmentList"/>
+  <Boolean name="filterLoginCredentials">false</Boolean>
+</Values>

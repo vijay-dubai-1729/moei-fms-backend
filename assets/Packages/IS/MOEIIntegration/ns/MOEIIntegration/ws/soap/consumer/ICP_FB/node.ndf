@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="node_type">webServiceDescriptor</value>
+  <value name="node_subtype">unknown</value>
+  <value name="node_nsName">MOEIIntegration.ws.soap.consumer:ICP_FB</value>
+  <value name="node_pkg">MOEIIntegration</value>
+  <value name="is_public">false</value>
+  <Boolean name="inbound">false</Boolean>
+  <Boolean name="WSICompliant">false</Boolean>
+  <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+  <value name="targetNamespace">http://id.gov.ae/ws/familyBookInquiry</value>
+  <Boolean name="attachmentEnabled">false</Boolean>
+  <number name="mtomThreshold" type="Integer">0</number>
+  <value name="externalWSDL">&lt;wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd1="http://id.gov.ae/ws/familyBookInquiry" xmlns:tns="http://id.gov.ae/ws/familyBookInquiry" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdlhttp="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" name="getFamilyBookDetails_ICA" targetNamespace="http://id.gov.ae/ws/familyBookInquiry"&gt;
+&lt;wsdl:documentation&gt;This service is used to retrieve the Family Book Details of the UAE Citizens. This is the latest version of the service which has a Hashing Headers for an enhanced security.&lt;/wsdl:documentation&gt;
+  &lt;wsdl:types&gt;
+    &lt;xsd:schema targetNamespace="http://id.gov.ae/ws/familyBookInquiry"&gt;
+            &lt;xsd:include schemaLocation="be08ff3e-58f0-11ec-bc07-c3a931b6421f?xsd=FamilyBookInquiryService"/&gt;
+          &lt;/xsd:schema&gt;
+    &lt;xsd:schema&gt;
+            &lt;xsd:import namespace="http://id.gov.ae/ws/familyBookInquiry" schemaLocation="be08ff3e-58f0-11ec-bc07-c3a931b6421f?xsd=FamilyBookInquiryService"/&gt;
+          &lt;/xsd:schema&gt;
+  &lt;/wsdl:types&gt;
+  &lt;wsdl:message name="familyBookInquiryResponseMsg"&gt;
+    &lt;wsdl:part name="familyBookInquiryResponse" element="xsd1:familyBookInquiryResponse"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:message name="familyBookInquiryRequestMsg"&gt;
+    &lt;wsdl:part name="familyBookInquiry" element="xsd1:familyBookInquiry"&gt;
+    &lt;/wsdl:part&gt;
+  &lt;/wsdl:message&gt;
+  &lt;wsdl:portType name="FamilyBookInquiryService"&gt;
+    &lt;wsdl:operation name="familyBookInquiry"&gt;
+      &lt;wsdl:input name="familyBookInquiryRequest" message="xsd1:familyBookInquiryRequestMsg"&gt;
+    &lt;/wsdl:input&gt;
+      &lt;wsdl:output name="familyBookInquiryResponse" message="xsd1:familyBookInquiryResponseMsg"&gt;
+    &lt;/wsdl:output&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:portType&gt;
+  &lt;wsdl:binding name="FamilyBookInquiryHttpBinding" type="xsd1:FamilyBookInquiryService"&gt;
+    &lt;soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/&gt;
+    &lt;wsdl:operation name="familyBookInquiry"&gt;
+      &lt;soap:operation soapAction="http://id.gov.ae/ws/familyBookInquiry/familyBookInquiryService"/&gt;
+      &lt;wsdl:input name="familyBookInquiryRequest"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output name="familyBookInquiryResponse"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:binding&gt;
+  &lt;wsdl:binding name="FamilyBookInquiryHttpBindingHttpPOST" type="xsd1:FamilyBookInquiryService"&gt;
+    &lt;wsdlhttp:binding verb="POST"/&gt;
+    &lt;wsdl:operation name="familyBookInquiry"&gt;
+      &lt;soap:operation soapAction="http://id.gov.ae/ws/familyBookInquiry/familyBookInquiryService"/&gt;
+      &lt;wsdl:input name="familyBookInquiryRequest"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output name="familyBookInquiryResponse"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:binding&gt;
+  &lt;wsdl:binding name="FamilyBookInquiryHttpBindingHttpGET" type="xsd1:FamilyBookInquiryService"&gt;
+    &lt;wsdlhttp:binding verb="GET"/&gt;
+    &lt;wsdl:operation name="familyBookInquiry"&gt;
+      &lt;soap:operation soapAction="http://id.gov.ae/ws/familyBookInquiry/familyBookInquiryService"/&gt;
+      &lt;wsdl:input name="familyBookInquiryRequest"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:input&gt;
+      &lt;wsdl:output name="familyBookInquiryResponse"&gt;
+        &lt;soap:body use="literal"/&gt;
+      &lt;/wsdl:output&gt;
+    &lt;/wsdl:operation&gt;
+  &lt;/wsdl:binding&gt;
+  &lt;wsdl:service name="getFamilyBookDetails_ICA"&gt;
+    &lt;wsdl:port name="getFamilyBookDetails_ICAsoaphttps" binding="xsd1:FamilyBookInquiryHttpBinding"&gt;
+      &lt;soap:address location="https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA.getFamilyBookDetails_ICAsoaphttps/1.0"/&gt;
+    &lt;/wsdl:port&gt;
+    &lt;wsdl:port name="getFamilyBookDetails_ICAsoaphttps3" binding="xsd1:FamilyBookInquiryHttpBindingHttpGET"&gt;
+      &lt;wsdlhttp:address location="https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA.getFamilyBookDetails_ICAsoaphttps/1.0"/&gt;
+    &lt;/wsdl:port&gt;
+    &lt;wsdl:port name="getFamilyBookDetails_ICAsoaphttps4" binding="xsd1:FamilyBookInquiryHttpBindingHttpGET"&gt;
+      &lt;wsdlhttp:address location="https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA/1.0"/&gt;
+    &lt;/wsdl:port&gt;
+    &lt;wsdl:port name="getFamilyBookDetails_ICAsoaphttps2" binding="xsd1:FamilyBookInquiryHttpBinding"&gt;
+      &lt;soap:address location="https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA/1.0"/&gt;
+    &lt;/wsdl:port&gt;
+  &lt;/wsdl:service&gt;
+&lt;/wsdl:definitions&gt;</value>
+  <value name="externalWSDLURL">https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA/1.0?wsdl</value>
+  <value name="WSDLURL">http://moei-prod-bpms2.mopwdxb.local:5555/ws/MOEIIntegration.ws.soap.consumer:ICP_FB?WSDL</value>
+  <value name="definitionName">getFamilyBookDetails_ICA</value>
+  <value name="version">V_10_15</value>
+  <value name="schemaDomain">429119446e294e00971d8491f44b9e5c</value>
+  <Boolean name="rawArray">true</Boolean>
+  <array name="handlerList" type="record" depth="1">
+  </array>
+  <array name="binderList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">FamilyBookInquiryHttpBinding</value>
+      <value name="portAddress">https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA.getFamilyBookDetails_ICAsoaphttps/1.0</value>
+      <value name="bindingName">FamilyBookInquiryHttpBinding</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">getFamilyBookDetails_ICAsoaphttps</value>
+      <value name="portTypeName">FamilyBookInquiryService</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">https</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://id.gov.ae/ws/familyBookInquiry/familyBookInquiryService">familyBookInquiry</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">FamilyBookInquiryHttpBinding_1</value>
+      <value name="portAddress">https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA/1.0</value>
+      <value name="bindingName">FamilyBookInquiryHttpBinding</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">getFamilyBookDetails_ICAsoaphttps2</value>
+      <value name="portTypeName">FamilyBookInquiryService</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">https</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://id.gov.ae/ws/familyBookInquiry/familyBookInquiryService">familyBookInquiry</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+  </array>
+  <array name="operationList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">familyBookInquiry</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.ICP_FB_.connectors:FamilyBookInquiryService_familyBookInquiry</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://id.gov.ae/ws/familyBookInquiry:FamilyBookInquiryService_familyBookInquiry_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.ICP_FB_.docTypes:FamilyBookInquiryService_familyBookInquiry_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.ICP_FB_.docTypes:FamilyBookInquiryService_familyBookInquiry_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://id.gov.ae/ws/familyBookInquiry:FamilyBookInquiryService_familyBookInquiry_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.ICP_FB_.docTypes:FamilyBookInquiryService_familyBookInquiry_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.ICP_FB_.docTypes:FamilyBookInquiryService_familyBookInquiry_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+  </array>
+  <record name="namespaces" javaclass="com.wm.util.Values">
+    <value name="xsd1">http://id.gov.ae/ws/familyBookInquiry</value>
+    <value name="wsdl">http://schemas.xmlsoap.org/wsdl/</value>
+    <value name="tns">http://id.gov.ae/ws/familyBookInquiry</value>
+    <value name="xsd">http://www.w3.org/2001/XMLSchema</value>
+    <value name="wsdlhttp">http://schemas.xmlsoap.org/wsdl/http/</value>
+    <value name="soap">http://schemas.xmlsoap.org/wsdl/soap/</value>
+    <value name="soapenc">http://schemas.xmlsoap.org/soap/encoding/</value>
+  </record>
+  <Boolean name="HeadersInPipelineEnabled">false</Boolean>
+  <Boolean name="validateSOAPResponse">true</Boolean>
+  <Boolean name="validateSchemaUsingXerces">true</Boolean>
+  <Boolean name="enableCompatibility">false</Boolean>
+  <Boolean name="omitXSDAny">true</Boolean>
+  <record name="userDefinedURIReferencePrefixes" javaclass="com.wm.util.Values">
+  </record>
+  <Boolean name="registerDoctypes">true</Boolean>
+  <Boolean name="allTypes">false</Boolean>
+  <Boolean name="generateXOPObjectForBase64Binary">false</Boolean>
+  <value name="originURI">https://integrate.gsb.government.ae/ws/getFamilyBookDetails_ICA/1.0?wsdl</value>
+  <value name="modifiable">false</value>
+  <value name="externalServiceName">{http://id.gov.ae/ws/familyBookInquiry}getFamilyBookDetails_ICA</value>
+  <null name="policyAttachmentList"/>
+  <Boolean name="filterLoginCredentials">false</Boolean>
+</Values>

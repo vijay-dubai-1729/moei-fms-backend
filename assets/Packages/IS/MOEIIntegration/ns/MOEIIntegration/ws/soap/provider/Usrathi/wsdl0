@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="checkSZHPEligibility">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmiratesIDNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmirateID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="msg" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckHasLand" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="checkSZHPEligibilityResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="checkSZHPEligibilityResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="msg" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckHasLand" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UserCredentials" type="tns:UserCredentials" />
+      <s:complexType name="UserCredentials">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPhoneAppKey" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="createSZHPApplication">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmirateID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmiratesIDNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="WifeEmiratesIDNumber" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="AidType" type="s:short" />
+            <s:element minOccurs="1" maxOccurs="1" name="UseOfAid" type="s:short" />
+            <s:element minOccurs="1" maxOccurs="1" name="Salary" type="s:double" />
+            <s:element minOccurs="0" maxOccurs="1" name="Employer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Refid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="msg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UsratiApplicationId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="createSZHPApplicationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="createSZHPApplicationResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="Refid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="msg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="checkSZHPApplicationStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EmiratesIDNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="checkSZHPApplicationStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="checkSZHPApplicationStatusResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="strMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="checkSZHPEligibilitySoapIn">
+    <wsdl:part name="parameters" element="tns:checkSZHPEligibility" />
+  </wsdl:message>
+  <wsdl:message name="checkSZHPEligibilitySoapOut">
+    <wsdl:part name="parameters" element="tns:checkSZHPEligibilityResponse" />
+  </wsdl:message>
+  <wsdl:message name="checkSZHPEligibilityUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="createSZHPApplicationSoapIn">
+    <wsdl:part name="parameters" element="tns:createSZHPApplication" />
+  </wsdl:message>
+  <wsdl:message name="createSZHPApplicationSoapOut">
+    <wsdl:part name="parameters" element="tns:createSZHPApplicationResponse" />
+  </wsdl:message>
+  <wsdl:message name="createSZHPApplicationUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="checkSZHPApplicationStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:checkSZHPApplicationStatus" />
+  </wsdl:message>
+  <wsdl:message name="checkSZHPApplicationStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:checkSZHPApplicationStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="checkSZHPApplicationStatusUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:portType name="SZHPIskanBundleSoap">
+    <wsdl:operation name="checkSZHPEligibility">
+      <wsdl:input message="tns:checkSZHPEligibilitySoapIn" />
+      <wsdl:output message="tns:checkSZHPEligibilitySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="createSZHPApplication">
+      <wsdl:input message="tns:createSZHPApplicationSoapIn" />
+      <wsdl:output message="tns:createSZHPApplicationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="checkSZHPApplicationStatus">
+      <wsdl:input message="tns:checkSZHPApplicationStatusSoapIn" />
+      <wsdl:output message="tns:checkSZHPApplicationStatusSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SZHPIskanBundleSoap" type="tns:SZHPIskanBundleSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="checkSZHPEligibility">
+      <soap:operation soapAction="http://tempuri.org/checkSZHPEligibility" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:checkSZHPEligibilityUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createSZHPApplication">
+      <soap:operation soapAction="http://tempuri.org/createSZHPApplication" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:createSZHPApplicationUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="checkSZHPApplicationStatus">
+      <soap:operation soapAction="http://tempuri.org/checkSZHPApplicationStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:checkSZHPApplicationStatusUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SZHPIskanBundleSoap12" type="tns:SZHPIskanBundleSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="checkSZHPEligibility">
+      <soap12:operation soapAction="http://tempuri.org/checkSZHPEligibility" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:checkSZHPEligibilityUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createSZHPApplication">
+      <soap12:operation soapAction="http://tempuri.org/createSZHPApplication" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:createSZHPApplicationUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="checkSZHPApplicationStatus">
+      <soap12:operation soapAction="http://tempuri.org/checkSZHPApplicationStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:checkSZHPApplicationStatusUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SZHPIskanBundle">
+    <wsdl:port name="SZHPIskanBundleSoap" binding="tns:SZHPIskanBundleSoap">
+      <soap:address location="http://www.szhp.gov.ae:803/szAppIPhoneWS/SZHPIskanBundle.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SZHPIskanBundleSoap12" binding="tns:SZHPIskanBundleSoap12">
+      <soap12:address location="http://www.szhp.gov.ae:803/szAppIPhoneWS/SZHPIskanBundle.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

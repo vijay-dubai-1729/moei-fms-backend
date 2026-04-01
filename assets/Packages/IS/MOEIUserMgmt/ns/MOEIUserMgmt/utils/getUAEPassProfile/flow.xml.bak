@@ -1355,6 +1355,19 @@
         </array>
         <value name="modifiable">true</value>
       </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">uaePassProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIUserMgmt.documents:UAEPassProfile</value>
+      </record>
     </array>
     <value name="modifiable">true</value>
   </record>
@@ -1404,6 +1417,9 @@
 
 <MAPDELETE FIELD="/string;1;0">
 </MAPDELETE>
+
+<MAPCOPY FROM="/document;2;0" TO="/uaePassProfile;4;0;MOEIUserMgmt.documents:UAEPassProfile">
+</MAPCOPY>
 </MAP>
 </INVOKE>
 
@@ -1500,6 +1516,19 @@
           </record>
         </array>
         <value name="modifiable">true</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">uaePassProfile</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIUserMgmt.documents:UAEPassProfile</value>
       </record>
     </array>
     <value name="modifiable">true</value>

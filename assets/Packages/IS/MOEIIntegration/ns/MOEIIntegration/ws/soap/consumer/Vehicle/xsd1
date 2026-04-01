@@ -1,0 +1,336 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema" xmlns:common="http://www.moi.gov.ae/2023/common" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema">
+<xs:import namespace="http://www.moi.gov.ae/2023/common" schemaLocation="MOEIIntegration.ws.soap.consumer.Vehicle?xsd=xsd0"/>
+<xs:element name="GetVehicleAccidentRequest" nillable="true" type="tns:VehicleAccidentRequest"/>
+<xs:element name="GetVehicleAccidentResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="Content" type="tns:AccidentDetails"/>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetTrafficProfileRequest" nillable="true" type="tns:TrafficProfileRequest"/>
+<xs:element name="GetTrafficProfileResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="Content" type="tns:TrafficProfile"/>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetVehiclesRequest" nillable="true" type="tns:VehiclesRequest"/>
+<xs:element name="GetVehiclesResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="Content">
+<xs:complexType>
+<xs:sequence>
+<xs:element maxOccurs="999" minOccurs="0" name="Vehicles" type="tns:Vehicle"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetVehicleDetailsRequest" nillable="true" type="tns:VehicleDetailsRequest"/>
+<xs:element name="GetVehicleDetailsResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="Content" type="tns:VehicleDetail"/>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetLookupRequest" type="tns:GetLookupRequest"/>
+<xs:element name="GetLookupResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="Content" type="tns:LookupDetails"/>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetPlateCombinationsRequest">
+<xs:complexType>
+<xs:sequence>
+<xs:element name="PlateColorCode" nillable="true" type="xs:int"/>
+<xs:element name="PlateKindCode" nillable="true" type="xs:int"/>
+<xs:element name="PlateSourceCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="UserID" type="xs:string"/>
+<xs:element name="SystemCode" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:element name="GetPlateCombinationsResponse">
+<xs:complexType>
+<xs:sequence>
+<xs:element minOccurs="0" name="getPlateCombinationsResult" type="tns:GetPlateCombinationsResponseResult"/>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+<xs:complexType name="GetPlateCombinationsResponseResult">
+<xs:sequence>
+<xs:element minOccurs="0" name="Content" type="tns:ArrayOfPlateRecord"/>
+<xs:element minOccurs="0" name="ListOfErrors" type="common:ErrorsList"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="ArrayOfPlateRecord">
+<xs:sequence>
+<xs:element maxOccurs="999" minOccurs="0" name="PlateRecord" nillable="true" type="tns:PlateRecord"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="PlateRecord">
+<xs:sequence>
+<xs:element name="ColorCode" type="xs:int"/>
+<xs:element minOccurs="0" name="ArabicColorDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="EnglishColorDesc" type="xs:string"/>
+<xs:element name="KindCode" type="xs:int"/>
+<xs:element minOccurs="0" name="ArabicKindDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="EnglishKindDesc" type="xs:string"/>
+<xs:element name="SourceCode" type="xs:int"/>
+<xs:element minOccurs="0" name="ArabicSourceCodeDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="EnglishSourceCodeDesc" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="VehicleAccidentRequest">
+<xs:sequence>
+<xs:element name="CallerSiteId" type="xs:int"/>
+<xs:element name="CallerApplicationId" type="xs:int"/>
+<xs:element minOccurs="0" name="CallerDetails" type="xs:string"/>
+<xs:element name="ChassisNo" type="xs:string"/>
+<xs:element minOccurs="0" name="FromDate" nillable="true" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="ToDate" nillable="true" type="xs:dateTime"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="AccidentDetails">
+<xs:sequence>
+<xs:element maxOccurs="255" minOccurs="0" name="AccidentDetail" type="tns:AccidentDetail"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="AccidentDetail">
+<xs:sequence>
+<xs:element minOccurs="0" name="REP_NO" type="xs:long"/>
+<xs:element minOccurs="0" name="REP_TIME" nillable="true" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="EMI_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="EMI_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="EMI_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="STREET_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="STREET_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="STREET_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="CROSSING_ST_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="CROSSING_ST_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="CROSSING_ST_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="REPORTED_BY_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="REPORTED_BY_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="REPORTED_BY_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="ACC_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="ACC_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="ROLE_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="ROLE_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="ROLE_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_SOURCE_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="VEH_SOURCE_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_SOURCE_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_COLOR_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="VEH_COLOR_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_COLOR_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_KIND_CODE" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="VEH_KIND_DESC_AR" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_KIND_DESC_EN" type="xs:string"/>
+<xs:element minOccurs="0" name="VEH_PLATE_NUMBER" type="xs:string"/>
+<xs:element minOccurs="0" name="DRV_TCF_NO" nillable="true" type="xs:long"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="TrafficProfileRequest">
+<xs:sequence>
+<xs:element name="CallerSiteId" type="xs:int"/>
+<xs:element name="CallerApplicationId" type="xs:int"/>
+<xs:element minOccurs="0" name="CallerDetails" type="xs:string"/>
+<xs:element name="SearchType" type="tns:Search_Type"/>
+<xs:element minOccurs="0" name="TCFNumber" nillable="true" type="xs:long"/>
+<xs:element minOccurs="0" name="EmiratesID" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseNo" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseSourceCode" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="TrafficProfile">
+<xs:sequence>
+<xs:element minOccurs="0" name="TCF_KindCode" nillable="true" type="tns:TCF_KindCode_Type"/>
+<xs:element minOccurs="0" name="ArabicName" type="xs:string"/>
+<xs:element minOccurs="0" name="EnglishName" type="xs:string"/>
+<xs:element minOccurs="0" name="EstablishmentNo" type="xs:long"/>
+<xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="NationalityArDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="NationalityEnDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="NationalityISOCode" type="xs:string"/>
+<xs:element minOccurs="0" name="Mobile" type="xs:string"/>
+<xs:element minOccurs="0" name="WorkTelephoneNo" type="xs:string"/>
+<xs:element minOccurs="0" name="Email" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseNo" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseSourceCode" type="xs:int"/>
+<xs:element minOccurs="0" name="TradeLicenseIssueDate" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="TradeLicenseExpiryDate" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="TCFNumber" nillable="true" type="xs:long"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="VehiclesRequest">
+<xs:sequence>
+<xs:element name="CallerSiteId" type="xs:int"/>
+<xs:element name="CallerApplicationId" type="xs:int"/>
+<xs:element minOccurs="0" name="CallerDetails" type="xs:string"/>
+<xs:element name="SearchType" type="tns:Search_Type"/>
+<xs:element minOccurs="0" name="TCFNumber" nillable="true" type="xs:long"/>
+<xs:element minOccurs="0" name="EmiratesID" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseNo" type="xs:string"/>
+<xs:element minOccurs="0" name="TradeLicenseSourceCode" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="VehicleDetailsRequest">
+<xs:sequence>
+<xs:element name="CallerSiteId" type="xs:int"/>
+<xs:element name="CallerApplicationId" type="xs:int"/>
+<xs:element minOccurs="0" name="CallerDetails" type="xs:string"/>
+<xs:element minOccurs="0" name="ChassisNo" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateNo" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateColorCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateKindCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateTypeCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateSourceCode" nillable="true" type="xs:integer"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="Vehicle">
+<xs:sequence>
+<xs:element name="PlateNo" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateOrgNo" nillable="true" type="xs:long"/>
+<xs:element minOccurs="0" name="PlateColorCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateKindCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateTypeCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateSourceCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateColorArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateColorEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateSourceArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateSourceEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateKindArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateKindEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateTypeArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateTypeEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ChassisNo" type="xs:string"/>
+<xs:element minOccurs="0" name="MakeArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="MakeEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ModelArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ModelEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="KindArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="KindEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ColorArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ColorEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="Year" nillable="true" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="VehicleDetail">
+<xs:sequence>
+<xs:element minOccurs="0" name="OwnerTcfNo" nillable="true" type="xs:long"/>
+<xs:element minOccurs="0" name="OwnerTcfArabicName" type="xs:string"/>
+<xs:element minOccurs="0" name="OwnerTcfEnglishName" type="xs:string"/>
+<xs:element minOccurs="0" name="InsuranceCompanyName" type="xs:string"/>
+<xs:element minOccurs="0" name="InsuranceCompanyNameEn" type="xs:string"/>
+<xs:element minOccurs="0" name="InsuranceKindArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="InsuranceKindEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="InsuranceExpiryDate" nillable="true" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="InsurancePolicyNo" type="xs:string"/>
+<xs:element minOccurs="0" name="ColorCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="ColorArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="ColorEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="Chairs" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="WeightEmpty" nillable="true" type="xs:float"/>
+<xs:element minOccurs="0" name="WeightFull" nillable="true" type="xs:float"/>
+<xs:element minOccurs="0" name="WeightCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="WeightArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="WeightEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="AxisCount" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="TypeCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="TypeArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="TypeEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="NationalityArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="NationalityEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="Year" nillable="true" type="xs:int"/>
+<xs:element minOccurs="0" name="EngineNo" type="xs:string"/>
+<xs:element minOccurs="0" name="ChassisNo" type="xs:string"/>
+<xs:element minOccurs="0" name="RegistrationDate" nillable="true" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="RegistrationExpiryDate" nillable="true" type="xs:dateTime"/>
+<xs:element minOccurs="0" name="PlateNo" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateOrgNo" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateColorCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateKindCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateTypeCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateSourceCode" nillable="true" type="xs:integer"/>
+<xs:element minOccurs="0" name="PlateColorArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateColorEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateSourceArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateSourceEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateKindArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateKindEnglishDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateTypeArabicDesc" type="xs:string"/>
+<xs:element minOccurs="0" name="PlateTypeEnglishDesc" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="GetLookupRequest">
+<xs:sequence>
+<xs:element name="CallerSiteId" type="xs:int"/>
+<xs:element name="CallerApplicationId" type="xs:int"/>
+<xs:element minOccurs="0" name="CallerDetails" type="xs:string"/>
+<xs:element name="LookupName" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="LookupDetails">
+<xs:sequence>
+<xs:element maxOccurs="unbounded" minOccurs="0" name="LookupDetail" type="tns:LookupDetail"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="LookupDetail">
+<xs:sequence>
+<xs:element name="Code" type="xs:integer"/>
+<xs:element name="ArabicDescription" type="xs:string"/>
+<xs:element name="EnglishDescription" type="xs:string"/>
+</xs:sequence>
+</xs:complexType>
+<xs:simpleType name="TCF_KindCode_Type">
+<xs:restriction base="xs:int">
+<xs:enumeration value="1">
+<xs:annotation>
+<xs:documentation>Private</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+<xs:enumeration value="2">
+<xs:annotation>
+<xs:documentation>Company</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+<xs:enumeration value="3">
+<xs:annotation>
+<xs:documentation>Mixed</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+</xs:restriction>
+</xs:simpleType>
+<xs:simpleType name="Search_Type">
+<xs:restriction base="xs:int">
+<xs:enumeration value="1">
+<xs:annotation>
+<xs:documentation>TCF Number</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+<xs:enumeration value="2">
+<xs:annotation>
+<xs:documentation>Emirates ID</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+<xs:enumeration value="3">
+<xs:annotation>
+<xs:documentation>Trade License</xs:documentation>
+</xs:annotation>
+</xs:enumeration>
+</xs:restriction>
+</xs:simpleType>
+</xs:schema>

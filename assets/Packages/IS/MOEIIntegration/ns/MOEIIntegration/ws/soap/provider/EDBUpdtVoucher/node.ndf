@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="node_type">webServiceDescriptor</value>
+  <value name="node_subtype">unknown</value>
+  <value name="node_nsName">MOEIIntegration.ws.soap.provider:EDBUpdtVoucher</value>
+  <value name="node_pkg">MOEIIntegration</value>
+  <value name="node_comment"></value>
+  <value name="is_public">false</value>
+  <Boolean name="inbound">true</Boolean>
+  <Boolean name="WSICompliant">false</Boolean>
+  <value name="SOAPProtocol">SOAP 1.2 Protocol</value>
+  <value name="targetNamespace">http://tempuri.org/</value>
+  <Boolean name="attachmentEnabled">false</Boolean>
+  <number name="mtomThreshold" type="Integer">0</number>
+  <array name="externalWSDLSources" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="contextURI">http://localhost:5555/</value>
+      <value name="locationURI">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher?wsdl=wsdl0</value>
+      <null name="source"/>
+      <number name="type" type="Integer">1</number>
+    </record>
+  </array>
+  <value name="externalWSDLURL">https://www.szhp.gov.ae/szAppIPhoneWS/EmirateDevelopBank.asmx?wsdl</value>
+  <value name="WSDLURL">http://DESKTOP-TJHTC3N:5555/ws/MOEIIntegration.ws.soap.provider:EDBUpdtVoucher?WSDL</value>
+  <value name="definitionName">EDBUpdtVoucher</value>
+  <value name="version">V_10_15</value>
+  <value name="schemaDomain">66b401187c2c4313a4e27b0ec5ceac1f</value>
+  <Boolean name="rawArray">true</Boolean>
+  <array name="handlerList" type="record" depth="1">
+  </array>
+  <array name="binderList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">EmirateDevelopBankSoap</value>
+      <value name="portAddress"></value>
+      <value name="portAlias"></value>
+      <value name="bindingName">EmirateDevelopBankSoap</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">EmirateDevelopBankSoap</value>
+      <value name="portTypeName">EmirateDevelopBankSoap</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://tempuri.org/SearchSzhpLoanApprovalDetails_ApprovalDate">SearchSzhpLoanApprovalDetails_ApprovalDate</value>
+        <value name="http://tempuri.org/UpdateVoucherId">UpdateVoucherId</value>
+        <value name="http://tempuri.org/SearchApplicantDetails">SearchApplicantDetails</value>
+        <value name="http://tempuri.org/SearchSzhpRoozmaDetails">SearchSzhpRoozmaDetails</value>
+        <value name="http://tempuri.org/SearchFileNotOpen">SearchFileNotOpen</value>
+        <value name="http://tempuri.org/SearchMujammaBeneficiary">SearchMujammaBeneficiary</value>
+        <value name="http://tempuri.org/UpdateStatus_EDB">UpdateStatus_EDB</value>
+        <value name="http://tempuri.org/SearchSzhpRoozmaHdr">SearchSzhpRoozmaHdr</value>
+        <value name="http://tempuri.org/Login">Login</value>
+        <value name="http://tempuri.org/SearchContractorDetails">SearchContractorDetails</value>
+        <value name="http://tempuri.org/SearchBeneficiary">SearchBeneficiary</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.1 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">EmirateDevelopBankSoap12</value>
+      <value name="portAddress"></value>
+      <value name="portAlias"></value>
+      <value name="bindingName">EmirateDevelopBankSoap12</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">EmirateDevelopBankSoap12</value>
+      <value name="portTypeName">EmirateDevelopBankSoap</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="http://tempuri.org/SearchSzhpLoanApprovalDetails_ApprovalDate">SearchSzhpLoanApprovalDetails_ApprovalDate</value>
+        <value name="http://tempuri.org/UpdateVoucherId">UpdateVoucherId</value>
+        <value name="http://tempuri.org/SearchApplicantDetails">SearchApplicantDetails</value>
+        <value name="http://tempuri.org/SearchSzhpRoozmaDetails">SearchSzhpRoozmaDetails</value>
+        <value name="http://tempuri.org/SearchFileNotOpen">SearchFileNotOpen</value>
+        <value name="http://tempuri.org/SearchMujammaBeneficiary">SearchMujammaBeneficiary</value>
+        <value name="http://tempuri.org/UpdateStatus_EDB">UpdateStatus_EDB</value>
+        <value name="http://tempuri.org/SearchSzhpRoozmaHdr">SearchSzhpRoozmaHdr</value>
+        <value name="http://tempuri.org/Login">Login</value>
+        <value name="http://tempuri.org/SearchContractorDetails">SearchContractorDetails</value>
+        <value name="http://tempuri.org/SearchBeneficiary">SearchBeneficiary</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.2 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+  </array>
+  <array name="operationList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">Login</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:Login</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">LoginUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:LoginUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:LoginUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_Login_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_Login_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_Login_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_Login_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_Login_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_Login_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchBeneficiary</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchBeneficiary</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchBeneficiaryUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchBeneficiaryUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchBeneficiaryUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchBeneficiary_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchBeneficiary_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchBeneficiary_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchBeneficiary_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchBeneficiary_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchBeneficiary_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchMujammaBeneficiary</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchMujammaBeneficiary</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchMujammaBeneficiaryUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchMujammaBeneficiaryUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchMujammaBeneficiaryUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchMujammaBeneficiary_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchFileNotOpen</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchFileNotOpen</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchFileNotOpenUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchFileNotOpenUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchFileNotOpenUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchFileNotOpen_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchFileNotOpen_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchFileNotOpen_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchFileNotOpen_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchFileNotOpen_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchFileNotOpen_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchContractorDetails</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchContractorDetails</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchContractorDetailsUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchContractorDetailsUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchContractorDetailsUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchContractorDetails_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchContractorDetails_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchContractorDetails_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchContractorDetails_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchContractorDetails_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchContractorDetails_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchApplicantDetails</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchApplicantDetails</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchApplicantDetailsUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchApplicantDetailsUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchApplicantDetailsUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchApplicantDetails_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchApplicantDetails_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchApplicantDetails_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchApplicantDetails_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchApplicantDetails_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchApplicantDetails_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchSzhpLoanApprovalDetails_ApprovalDate</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchSzhpLoanApprovalDetails_ApprovalDate</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpLoanApprovalDetails_ApprovalDate_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchSzhpRoozmaHdr</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchSzhpRoozmaHdr</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchSzhpRoozmaHdrUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpRoozmaHdrUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpRoozmaHdrUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaHdr_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">SearchSzhpRoozmaDetails</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:SearchSzhpRoozmaDetails</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">SearchSzhpRoozmaDetailsUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpRoozmaDetailsUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:SearchSzhpRoozmaDetailsUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_SearchSzhpRoozmaDetails_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">UpdateVoucherId</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:UpdateVoucherId</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">UpdateVoucherIdUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:UpdateVoucherIdUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:UpdateVoucherIdUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_UpdateVoucherId_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateVoucherId_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateVoucherId_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_UpdateVoucherId_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateVoucherId_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateVoucherId_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">UpdateStatus_EDB</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.services:UpdateStatus_EDB</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">UpdateStatus_EDBUserCredentials</value>
+            <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:UpdateStatus_EDBUserCredentials</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:UpdateStatus_EDBUserCredentials</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+            <value name="mustUnderstand">false</value>
+            <value name="role"></value>
+          </record>
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_UpdateStatus_EDB_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateStatus_EDB_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateStatus_EDB_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://tempuri.org/:EmirateDevelopBankSoap_UpdateStatus_EDB_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateStatus_EDB_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.provider.EDBUpdtVoucher_.docTypes:EmirateDevelopBankSoap_UpdateStatus_EDB_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+    </record>
+  </array>
+  <record name="namespaces" javaclass="com.wm.util.Values">
+    <value name="s">http://www.w3.org/2001/XMLSchema</value>
+    <value name="wsdl">http://schemas.xmlsoap.org/wsdl/</value>
+    <value name="mime">http://schemas.xmlsoap.org/wsdl/mime/</value>
+    <value name="tns">http://tempuri.org/</value>
+    <value name="http">http://schemas.xmlsoap.org/wsdl/http/</value>
+    <value name="tm">http://microsoft.com/wsdl/mime/textMatching/</value>
+    <value name="soap12">http://schemas.xmlsoap.org/wsdl/soap12/</value>
+    <value name="soap">http://schemas.xmlsoap.org/wsdl/soap/</value>
+    <value name="soapenc">http://schemas.xmlsoap.org/soap/encoding/</value>
+  </record>
+  <Boolean name="HeadersInPipelineEnabled">true</Boolean>
+  <Boolean name="validateSOAPResponse">true</Boolean>
+  <Boolean name="validateSchemaUsingXerces">true</Boolean>
+  <Boolean name="enableCompatibility">false</Boolean>
+  <Boolean name="omitXSDAny">true</Boolean>
+  <record name="userDefinedURIReferencePrefixes" javaclass="com.wm.util.Values">
+  </record>
+  <Boolean name="registerDoctypes">true</Boolean>
+  <Boolean name="allTypes">false</Boolean>
+  <Boolean name="generateXOPObjectForBase64Binary">false</Boolean>
+  <value name="originURI">https://www.szhp.gov.ae/szAppIPhoneWS/EmirateDevelopBank.asmx?wsdl</value>
+  <value name="modifiable">false</value>
+  <value name="externalServiceName">{http://tempuri.org/}EmirateDevelopBank</value>
+  <null name="policyAttachmentList"/>
+  <Boolean name="filterLoginCredentials">false</Boolean>
+  <value name="outboundCallbackServiceName"></value>
+</Values>

@@ -918,6 +918,28 @@
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
               </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OCR_STATUS</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">OCR_NO</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
             </array>
             <value name="modifiable">true</value>
           </record>
@@ -1101,6 +1123,15 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/FINAL_FINE_AMT;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/finalFineAmount;1;0">
+</MAPCOPY>
+
+<MAPDELETE FIELD="/$connectionName;1;0">
+</MAPDELETE>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OCR_STATUS;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/occuranceStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getTicketDetailsByIdOutput;2;0/results;2;1/OCR_NO;1;0" TO="/ticketDetails;4;0;MOEITMS.documents.ticket:TicketDetails/occuranceNo;1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>

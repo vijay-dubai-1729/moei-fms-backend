@@ -1,0 +1,17 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.moi.gov.ae/2023/common" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.moi.gov.ae/2023/common">
+<xs:element name="Errors" type="tns:ErrorsList"/>
+<xs:element name="Error" type="tns:ErrorDetail"/>
+<xs:complexType name="ErrorsList">
+<xs:sequence>
+<xs:element maxOccurs="100" minOccurs="0" name="Error" type="tns:ErrorDetail"/>
+</xs:sequence>
+</xs:complexType>
+<xs:complexType name="ErrorDetail">
+<xs:all>
+<xs:element minOccurs="0" name="Key" type="xs:string"/>
+<xs:element minOccurs="0" name="ErrorCode" type="xs:int"/>
+<xs:element minOccurs="0" name="ErrorArabicDescription" type="xs:string"/>
+<xs:element minOccurs="0" name="ErrorEnglishDescription" type="xs:string"/>
+</xs:all>
+</xs:complexType>
+</xs:schema>

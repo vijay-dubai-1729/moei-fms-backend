@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://SOE_Membership.ae/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://SOE_Membership.ae/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://SOE_Membership.ae/">
+      <s:element name="GetMemberInformation">
+        <s:complexType>
+          <s:sequence>
+            <s:element maxOccurs="1" minOccurs="1" name="MembershipNumber" nillable="true" type="s:decimal"/>
+            <s:element maxOccurs="1" minOccurs="0" name="EmiratesId" type="s:string"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMemberInformationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element maxOccurs="1" minOccurs="0" name="GetMemberInformationResult" type="tns:ServiceResultOfMembershipData"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ServiceResultOfMembershipData">
+        <s:sequence>
+          <s:element maxOccurs="1" minOccurs="1" name="ResponseCode" type="s:int"/>
+          <s:element maxOccurs="1" minOccurs="0" name="ResponseDescription" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="1" name="HasError" type="s:boolean"/>
+          <s:element maxOccurs="1" minOccurs="0" name="ErrorCode" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="ErrorMessage" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="Result" type="tns:MembershipData"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MembershipData">
+        <s:sequence>
+          <s:element maxOccurs="1" minOccurs="0" name="FullName" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="MemberPhoto" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="Degree" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="Department" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="1" name="DepartmentID" type="s:int"/>
+          <s:element maxOccurs="1" minOccurs="1" name="DegreeID" type="s:int"/>
+          <s:element maxOccurs="1" minOccurs="0" name="GraduationYear" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="GraduationDate" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="1" name="MembershipNumber" type="s:decimal"/>
+          <s:element maxOccurs="1" minOccurs="1" name="MembershipExpiryDate" nillable="true" type="s:dateTime"/>
+          <s:element maxOccurs="1" minOccurs="1" name="MembershipTypeID" type="s:int"/>
+          <s:element maxOccurs="1" minOccurs="0" name="MembershipTypeName" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="EmiratesId" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="Login" type="tns:Login"/>
+      <s:complexType name="Login">
+        <s:sequence>
+          <s:element maxOccurs="1" minOccurs="0" name="userName" type="s:string"/>
+          <s:element maxOccurs="1" minOccurs="0" name="password" type="s:string"/>
+        </s:sequence>
+        <s:anyAttribute/>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetMemberInformationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMemberInformationResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetMemberInformationLogin">
+    <wsdl:part name="Login" element="tns:Login">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="GetMemberInformationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMemberInformation">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="SOE_MembershipSoap">
+    <wsdl:operation name="GetMemberInformation">
+      <wsdl:input message="tns:GetMemberInformationSoapIn">
+    </wsdl:input>
+      <wsdl:output message="tns:GetMemberInformationSoapOut">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SOE_MembershipSoap" type="tns:SOE_MembershipSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetMemberInformation">
+      <soap:operation soapAction="http://SOE_Membership.ae/GetMemberInformation" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+        <soap:header message="tns:GetMemberInformationLogin" part="Login" use="literal">
+        </soap:header>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EXT_SOEMember_TP">
+    <wsdl:port name="SOE_MembershipSoap" binding="tns:SOE_MembershipSoap">
+      <soap:address location=" http://stg-udp.moei.gov.ae/api/gateway/EXT_SOEMember_TP/1.0"/>
+    </wsdl:port>
+    <wsdl:port name="SOE_MembershipSoap2" binding="tns:SOE_MembershipSoap">
+      <soap:address location=" http://stg-udp.moei.gov.ae/ws/EXT_SOEMember_TP.SOE_MembershipSoap/1.0"/>
+    </wsdl:port>
+    <wsdl:port name="SOE_MembershipSoap3" binding="tns:SOE_MembershipSoap">
+      <soap:address location=" http://stg-udp.moei.gov.ae/ws/EXT_SOEMember_TP/1.0"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

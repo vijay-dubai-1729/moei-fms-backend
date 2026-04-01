@@ -34,7 +34,7 @@
         <record name="data" javaclass="com.wm.util.Values">
           <record name="messageTypeFilterPair" javaclass="com.wm.util.Values">
             <value name="messageType">wm.prt.dispatch:SubprocessStart</value>
-            <null name="filter"/>
+            <value name="filter">ProcessModelID L_EQUALS "ViolationsProcess/CreateTickets" &amp;&amp; (( DocType L_EQUALS "MOEITMS.documents.violation:ProcessDoc" &amp;&amp; %DocData/action% L_EQUALS "MANUAL"))</value>
             <value name="umFilter">ProcessModelID = 'ViolationsProcess/CreateTickets'</value>
           </record>
           <value name="serviceName">wm.prt.dispatch:handleSubprocessStart</value>
@@ -48,6 +48,7 @@
             <record javaclass="com.wm.util.Values">
               <value name="messageType">MOEITMS.documents.violation:ProcessDoc</value>
               <null name="filter"/>
+              <value name="umFilter">action = 'MANUAL'</value>
             </record>
           </array>
           <value name="serviceName">wm.prt.dispatch:handlePublishedInput</value>
@@ -69,4 +70,5 @@
     <value name="priorityEnabled">false</value>
     <null name="namedObjectString"/>
   </record>
+  <value name="LOCK_REQUIRED">true</value>
 </Values>

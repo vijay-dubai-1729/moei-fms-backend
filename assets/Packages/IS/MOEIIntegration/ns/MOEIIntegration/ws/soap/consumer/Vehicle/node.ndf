@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Values version="2.0">
+  <value name="node_type">webServiceDescriptor</value>
+  <value name="node_subtype">unknown</value>
+  <value name="node_nsName">MOEIIntegration.ws.soap.consumer:Vehicle</value>
+  <value name="node_pkg">MOEIIntegration</value>
+  <value name="is_public">false</value>
+  <Boolean name="inbound">false</Boolean>
+  <Boolean name="WSICompliant">false</Boolean>
+  <value name="SOAPProtocol">SOAP 1.2 Protocol</value>
+  <value name="targetNamespace">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService</value>
+  <Boolean name="attachmentEnabled">false</Boolean>
+  <number name="mtomThreshold" type="Integer">0</number>
+  <array name="externalWSDLSources" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="contextURI">http://localhost:5555/</value>
+      <value name="locationURI">MOEIIntegration.ws.soap.consumer.Vehicle?wsdl=wsdl0</value>
+      <null name="source"/>
+      <number name="type" type="Integer">1</number>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="contextURI">http://localhost:5555/</value>
+      <value name="locationURI">MOEIIntegration.ws.soap.consumer.Vehicle?xsd=xsd0</value>
+      <null name="source"/>
+      <number name="type" type="Integer">2</number>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="contextURI">http://localhost:5555/</value>
+      <value name="locationURI">MOEIIntegration.ws.soap.consumer.Vehicle?xsd=xsd1</value>
+      <null name="source"/>
+      <number name="type" type="Integer">2</number>
+    </record>
+  </array>
+  <value name="externalWSDLURL">http://tsme-apigw.mopwdxb.local:5555/ws/EXT_Vehicle/1.0?wsdl</value>
+  <value name="WSDLURL">http://TSME-BPM-DEV.mopwdxb.local:5555/ws/MOEIIntegration.ws.soap.consumer:Vehicle?WSDL</value>
+  <value name="definitionName">getAccidentDetails_MOI</value>
+  <value name="version">V_10_15</value>
+  <value name="schemaDomain">2d25f50b58614e30b7d642a7ee22d915</value>
+  <Boolean name="rawArray">true</Boolean>
+  <array name="handlerList" type="record" depth="1">
+  </array>
+  <array name="binderList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">AccidentService_binding</value>
+      <value name="portAddress">http://TSME-APIGW:5555/ws/EXT_Vehicle.getAccidentDetails_MOIsoap12http/1.0</value>
+      <value name="bindingName">AccidentService_binding</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">getAccidentDetails_MOIsoap12http</value>
+      <value name="portTypeName">IAccidentService</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="GetTrafficProfile">GetTrafficProfile</value>
+        <value name="GetVehicleDetails">GetVehicleDetails</value>
+        <value name="GetLookup">GetLookup</value>
+        <value name="GetVehicleAccidents">GetVehicleAccidents</value>
+        <value name="GetVehicles">GetVehicles</value>
+        <value name="GetPlateCombinations">GetPlateCombinations</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.2 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="binderName">AccidentService_binding_1</value>
+      <value name="portAddress">http://TSME-APIGW:5555/ws/EXT_Vehicle/1.0</value>
+      <value name="bindingName">AccidentService_binding</value>
+      <value name="bindingStyle">document</value>
+      <value name="bindingUse">literal</value>
+      <value name="bindingType">SOAP</value>
+      <value name="portName">getAccidentDetails_MOIsoap12http2</value>
+      <value name="portTypeName">IAccidentService</value>
+      <value name="bindingTransport">http://schemas.xmlsoap.org/soap/http</value>
+      <value name="transportType">http</value>
+      <record name="operationMap" javaclass="com.wm.util.Values">
+        <value name="GetTrafficProfile">GetTrafficProfile</value>
+        <value name="GetVehicleDetails">GetVehicleDetails</value>
+        <value name="GetLookup">GetLookup</value>
+        <value name="GetVehicleAccidents">GetVehicleAccidents</value>
+        <value name="GetVehicles">GetVehicles</value>
+        <value name="GetPlateCombinations">GetPlateCombinations</value>
+      </record>
+      <value name="SOAPProtocol">SOAP 1.2 Protocol</value>
+      <value name="SOAPDirective">ws</value>
+      <Boolean name="useCSQ">false</Boolean>
+    </record>
+  </array>
+  <array name="operationList" type="record" depth="1">
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetVehicleAccidents</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetVehicleAccidents</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicleAccidents_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleAccidents_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleAccidents_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicleAccidents_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleAccidents_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleAccidents_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetTrafficProfile</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetTrafficProfile</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetTrafficProfile_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetTrafficProfile_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetTrafficProfile_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetTrafficProfile_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetTrafficProfile_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetTrafficProfile_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetVehicles</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetVehicles</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicles_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicles_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicles_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicles_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicles_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicles_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetVehicleDetails</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetVehicleDetails</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicleDetails_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleDetails_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleDetails_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetVehicleDetails_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleDetails_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetVehicleDetails_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetLookup</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetLookup</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetLookup_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetLookup_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetLookup_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetLookup_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetLookup_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetLookup_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+    <record javaclass="com.wm.util.Values">
+      <value name="operationName">GetPlateCombinations</value>
+      <value name="serviceName">MOEIIntegration.ws.soap.consumer.Vehicle_.connectors:IAccidentService_GetPlateCombinations</value>
+      <value name="originalMEPType">MEP_URI_IN_OUT</value>
+      <record name="requestElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetPlateCombinations_Input</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetPlateCombinations_Input</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetPlateCombinations_Input</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+        </array>
+      </record>
+      <record name="responseElement" javaclass="com.wm.util.Values">
+        <array name="headers" type="record" depth="1">
+        </array>
+        <record name="body" javaclass="com.wm.util.Values">
+          <value name="name">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService:IAccidentService_GetPlateCombinations_Output</value>
+          <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetPlateCombinations_Output</value>
+          <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:IAccidentService_GetPlateCombinations_Output</value>
+          <number name="nsOwnerType" type="Integer">3</number>
+          <Boolean name="addedByClient">false</Boolean>
+          <null name="originalDocName"/>
+        </record>
+        <array name="faults" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="name">badRequest</value>
+            <value name="docType">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <value name="nsOwner">MOEIIntegration.ws.soap.consumer.Vehicle_.docTypes:badRequestMessage</value>
+            <number name="nsOwnerType" type="Integer">3</number>
+            <Boolean name="addedByClient">false</Boolean>
+          </record>
+        </array>
+      </record>
+    </record>
+  </array>
+  <record name="namespaces" javaclass="com.wm.util.Values">
+    <value name="WL5G3N0">http://schemas.xmlsoap.org/wsdl/</value>
+    <value name="WL5G3N1">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema</value>
+    <value name="WL5G3N4">http://schemas.xmlsoap.org/wsdl/soap12/</value>
+    <value name="WL5G3N2">http://www.moi.gov.ae/2023/common</value>
+    <value name="WL5G3N3">http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService</value>
+  </record>
+  <Boolean name="HeadersInPipelineEnabled">false</Boolean>
+  <Boolean name="validateSOAPResponse">true</Boolean>
+  <Boolean name="validateSchemaUsingXerces">true</Boolean>
+  <Boolean name="enableCompatibility">false</Boolean>
+  <Boolean name="omitXSDAny">true</Boolean>
+  <record name="userDefinedURIReferencePrefixes" javaclass="com.wm.util.Values">
+  </record>
+  <Boolean name="registerDoctypes">true</Boolean>
+  <Boolean name="allTypes">false</Boolean>
+  <Boolean name="generateXOPObjectForBase64Binary">false</Boolean>
+  <value name="originURI">http://tsme-apigw.mopwdxb.local:5555/ws/EXT_Vehicle/1.0?wsdl</value>
+  <value name="modifiable">false</value>
+  <value name="externalServiceName">{http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService}EXT_Vehicle</value>
+  <null name="policyAttachmentList"/>
+  <Boolean name="filterLoginCredentials">false</Boolean>
+</Values>

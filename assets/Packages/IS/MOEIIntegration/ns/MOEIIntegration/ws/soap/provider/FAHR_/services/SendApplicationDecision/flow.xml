@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FLOW VERSION="3.0" CLEANUP="true">
+
+  <!-- nodes -->
+
+<INVOKE TIMEOUT="" SERVICE="MOEIIntegration.wrappers.fahrSzhp:applicationDecision" VALIDATE-IN="$none" VALIDATE-OUT="$none">
+  <COMMENT></COMMENT>
+
+  <!-- nodes -->
+
+<MAP MODE="INPUT">
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="wrapper_type">IData</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">request</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.fahrSzhp:ApplicationDecision</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">tns:SendApplicationDecision</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="field_opt">true</value>
+        <value name="nillable">false</value>
+        <value name="field_xmlns">http://tempuri.org/</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:EAIHeader</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:EAIBody</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:UserCredentials</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_UserCredentials</value>
+          </record>
+        </array>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:ServiceId;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/serviceId;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:RequestDate;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/requestDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:Note;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/note;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:ExternalAuthorityCode;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/externalAuthorityCode;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:TransactionRefNo;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/transactionRefNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:TransactionSubtype;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/transactionSubType;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:TransactionDate;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/transactionDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:EventTransactionDate;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/eventTransactionDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:DescriptionAr;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/descriptionAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIHeader;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader/tns:DescriptionEn;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiHeader;2;0/descriptionEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:UserCredentials;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_UserCredentials/tns:userName;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/userCredentials;4;0;MOEIIntegration.documents.fahrSzhp:userCredentials/userName;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:UserCredentials;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_UserCredentials/tns:password;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/userCredentials;4;0;MOEIIntegration.documents.fahrSzhp:userCredentials/password;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormPartial;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormPartial/tns:activityDate;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formPartial;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/activityDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormPartial;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormPartial/tns:ResultCode;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formPartial;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/resultCode;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormPartial;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormPartial/tns:ResultDescription;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formPartial;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/resultDescription;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormActivity;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormActivity/tns:activityDate;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formActivity;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/activityDate;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormActivity;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormActivity/tns:ResultCode;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formActivity;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/resultCode;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:FormActivity;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_FormActivity/tns:ResultDescription;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/formActivity;4;0;MOEIIntegration.documents.fahrSzhp:FAHRForm/resultDescription;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:RegistrationFormDecision;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_RegistrationFormDecision/tns:FAHRReferenceNo;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/registrationFormDecision;4;0;MOEIIntegration.documents.fahrSzhp:RegistrationForm/fahrReferenceNo;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:RegistrationFormDecision;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_RegistrationFormDecision/tns:APPL_ID;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/registrationFormDecision;4;0;MOEIIntegration.documents.fahrSzhp:RegistrationForm/applicationId;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/tns:SendApplicationDecision;2;0/tns:EAIBody;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody/tns:RegistrationFormDecision;4;0;MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_RegistrationFormDecision/tns:SSDT_ID;1;0" TO="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision/eaiBody;2;0/registrationFormDecision;4;0;MOEIIntegration.documents.fahrSzhp:RegistrationForm/ssdtId;1;0">
+</MAPCOPY>
+</MAP>
+
+<MAP MODE="OUTPUT">
+  <MAPTARGET>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">request</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEIIntegration.documents.fahrSzhp:ApplicationDecision</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">tns:SendApplicationDecision</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="field_opt">true</value>
+        <value name="nillable">false</value>
+        <value name="field_xmlns">http://tempuri.org/</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:EAIHeader</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIHeader</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:EAIBody</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_cEAIBody</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:UserCredentials</value>
+            <value name="field_type">recref</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+            <value name="rec_closed">true</value>
+            <value name="modifiable">true</value>
+            <value name="rec_ref">MOEIIntegration.ws.soap.provider.FAHR_.docTypes:docTypeRef_tns_UserCredentials</value>
+          </record>
+        </array>
+        <value name="rec_closed">true</value>
+        <value name="modifiable">true</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">errors</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">1</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="is_soap_array_encoding_used">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">pub.rest.jsonapi:errorTemplate</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">tns:SendApplicationDecisionResponse</value>
+        <value name="field_type">record</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <array name="rec_fields" type="record" depth="1">
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">record</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">tns:SendApplicationDecisionResult</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="field_opt">true</value>
+            <record name="field_content_type" javaclass="com.wm.util.Values">
+              <value name="contentType">1</value>
+              <value name="internalType">reference</value>
+              <value name="dataTypeVersion">dtVersion2</value>
+              <array name="targetNames" type="record" depth="1">
+                <record javaclass="com.wm.util.Values">
+                  <value name="xmlns">http://www.w3.org/2001/XMLSchema</value>
+                  <value name="ncName">string</value>
+                </record>
+              </array>
+            </record>
+            <value name="nillable">false</value>
+            <value name="field_xmlns">http://tempuri.org/</value>
+            <value name="form_qualified">true</value>
+            <value name="is_global">false</value>
+          </record>
+        </array>
+        <value name="modifiable">true</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPTARGET>
+  <MAPSOURCE>
+
+<Values version="2.0">
+  <record name="xml" javaclass="com.wm.util.Values">
+    <value name="node_type">record</value>
+    <value name="node_subtype">unknown</value>
+    <value name="is_public">false</value>
+    <value name="field_type">record</value>
+    <value name="field_dim">0</value>
+    <value name="wrapper_type">IData</value>
+    <value name="nillable">true</value>
+    <value name="form_qualified">false</value>
+    <value name="is_global">false</value>
+    <array name="rec_fields" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="node_comment"></value>
+        <record name="node_hints" javaclass="com.wm.util.Values">
+          <value name="field_largerEditor">false</value>
+          <value name="field_password">false</value>
+        </record>
+        <value name="is_public">false</value>
+        <value name="field_name">errors</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">1</value>
+        <value name="wrapper_type">IData</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="is_soap_array_encoding_used">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">pub.rest.jsonapi:errorTemplate</value>
+      </record>
+    </array>
+    <value name="modifiable">true</value>
+  </record>
+</Values>
+</MAPSOURCE>
+
+  <!-- nodes -->
+
+<MAPDELETE FIELD="/errors;4;1;pub.rest.jsonapi:errorTemplate">
+</MAPDELETE>
+
+<MAPCOPY FROM="/errors;4;1;pub.rest.jsonapi:errorTemplate/detail;1;0" TO="/tns:SendApplicationDecisionResponse;2;0/tns:SendApplicationDecisionResult;1;0">
+</MAPCOPY>
+
+<MAPDELETE FIELD="/request;4;0;MOEIIntegration.documents.fahrSzhp:ApplicationDecision">
+</MAPDELETE>
+
+<MAPDELETE FIELD="/tns:SendApplicationDecision;2;0">
+</MAPDELETE>
+</MAP>
+</INVOKE>
+</FLOW>

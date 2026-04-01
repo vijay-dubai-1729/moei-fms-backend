@@ -1,0 +1,138 @@
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="urn:crif-messagegateway:2006-08-23" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s1="urn:crif-message:2006-08-23" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" targetNamespace="urn:crif-messagegateway:2006-08-23">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:crif-messagegateway:2006-08-23">
+			<s:element name="MGRequest" type="s:string"/>
+			<s:element name="MGResponse" type="s:string"/>
+		</s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="urn:crif-message:2006-08-23">
+			<s:element name="Message" type="s1:Message"/>
+			<s:complexType name="Message">
+				<s:sequence>
+					<s:element maxOccurs="1" minOccurs="0" name="C" type="s1:MessageCredentials"/>
+					<s:element maxOccurs="unbounded" minOccurs="0" name="P" type="s1:MessageProduct"/>
+					<s:element maxOccurs="1" minOccurs="0" name="Tx" type="s1:MessageTransform"/>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="GId" type="s:anyURI"/>
+				<s:attribute name="MId" type="s:anyURI"/>
+				<s:attribute name="MTs" type="s:dateTime" use="required"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageCredentials">
+				<s:sequence>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="UD" type="s:string"/>
+				<s:attribute name="UId" type="s:string"/>
+				<s:attribute name="UPwd" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageProduct">
+				<s:sequence>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="SId" type="s:string"/>
+				<s:attribute name="PId" type="s:string"/>
+				<s:attribute name="PNs" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageTransform">
+				<s:sequence>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="TxNs" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:element name="MessageResponse" type="s1:MessageResponse"/>
+			<s:complexType name="MessageResponse">
+				<s:sequence>
+					<s:element maxOccurs="unbounded" minOccurs="0" name="P" type="s1:MessageResponseProduct"/>
+					<s:element maxOccurs="1" minOccurs="0" name="Tx" type="s1:MessageResponseTransform"/>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="GId" type="s:anyURI"/>
+				<s:attribute name="MId" type="s:anyURI"/>
+				<s:attribute name="MTs" type="s:dateTime" use="required"/>
+				<s:attribute name="METs" type="s:dateTime" use="required"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageResponseProduct">
+				<s:sequence>
+					<s:element maxOccurs="1" minOccurs="0" name="R" type="s1:MessageResponseResult"/>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="SId" type="s:string"/>
+				<s:attribute name="PId" type="s:string"/>
+				<s:attribute name="PNs" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageResponseResult">
+				<s:sequence>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="L" type="s:language"/>
+				<s:attribute name="C" type="s:anyURI"/>
+				<s:attribute name="D" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+			<s:complexType name="MessageResponseTransform">
+				<s:sequence>
+					<s:element maxOccurs="1" minOccurs="0" name="R" type="s1:MessageResponseResult"/>
+					<s:any maxOccurs="unbounded" minOccurs="0" namespace="##other"/>
+				</s:sequence>
+				<s:attribute name="TxNs" type="s:string"/>
+				<s:anyAttribute/>
+			</s:complexType>
+		</s:schema>
+  </wsdl:types>
+  <wsdl:message name="ProcessMessageMessageResponse">
+    <wsdl:part name="MessageResponse" element="s1:MessageResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ProcessMessageMessage">
+    <wsdl:part name="Message" element="s1:Message">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ProcessMessageSoapIn">
+    <wsdl:part name="input" element="tns:MGRequest">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="ProcessMessageSoapOut">
+    <wsdl:part name="ProcessMessageResult" element="tns:MGResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="ProcessMessage">
+      <wsdl:input message="tns:ProcessMessageSoapIn">
+    </wsdl:input>
+      <wsdl:output message="tns:ProcessMessageSoapOut">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="ProcessMessage">
+      <soap:operation soapAction="urn:crif-messagegateway:2006-08-23/ProcessMessage" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+        <soap:header message="tns:ProcessMessageMessage" part="Message" use="literal">
+        </soap:header>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+        <soap:header message="tns:ProcessMessageMessageResponse" part="MessageResponse" use="literal">
+        </soap:header>
+        <soap:header message="tns:ProcessMessageMessageResponse" part="MessageResponse" use="literal">
+        </soap:header>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EXT_CreditBureau">
+    <wsdl:port name="ServiceSoap2" binding="tns:ServiceSoap">
+      <soap:address location="http://EC2AMAZ-DL0GHBS:5556/ws/EXT_CreditBureau/1.0"/>
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="http://EC2AMAZ-DL0GHBS:5556/ws/EXT_CreditBureau.ServiceSoap/1.0"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

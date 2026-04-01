@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="Login">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="loginname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UserCredentials" type="tns:UserCredentials" />
+      <s:complexType name="UserCredentials">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPhoneAppKey" type="s:string" />
+        </s:sequence>
+        <s:anyAttribute />
+      </s:complexType>
+      <s:element name="SearchBeneficiary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EIDCard" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="QararNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchBeneficiaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchBeneficiaryResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchMujammaBeneficiary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EIDCard" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppRegNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchMujammaBeneficiaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchMujammaBeneficiaryResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchFileNotOpen">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppRegNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchFileNotOpenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchFileNotOpenResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchContractorDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ContractorName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RegNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchContractorDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchContractorDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchApplicantDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="TokenNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="NameAra" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FamilyNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="TownNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppRegNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchApplicantDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchApplicantDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpLoanApprovalDetails_ApprovalDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Approval_StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Approval_EndDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpLoanApprovalDetails_ApprovalDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchSzhpLoanApprovalDetails_ApprovalDateResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpRoozmaHdr">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RoozmaYear" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RoozmaNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpRoozmaHdrResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchSzhpRoozmaHdrResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpRoozmaDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RoozmaYear" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="RoozmaNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchSzhpRoozmaDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchSzhpRoozmaDetailsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVoucherId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VcrId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="VcrStatus" type="s:unsignedByte" />
+            <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVoucherIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateVoucherIdResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateStatus_EDB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="requestId" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="emirateIdNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="cityNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="familyNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mobileNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="szhpReferenceNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="requestType" type="tns:EDB_RequestType" />
+            <s:element minOccurs="1" maxOccurs="1" name="requestStatus" type="tns:EDB_RequestStatus" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarks" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="EDB_RequestType">
+        <s:restriction base="s:string">
+          <s:enumeration value="EDBWSStatusNewQarar" />
+          <s:enumeration value="EDBWSStatusCancelQarar" />
+          <s:enumeration value="EDBWSStatusReduceLoan" />
+          <s:enumeration value="EDBWSStatusPostponeInstal" />
+          <s:enumeration value="EDBWSStatusReschedule" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="EDB_RequestStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="EDBRejected" />
+          <s:enumeration value="ReturnToSZHPbyRequest" />
+          <s:enumeration value="ManuallySent" />
+          <s:enumeration value="EDBRecevied" />
+          <s:enumeration value="EDBProcessed" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateStatus_EDBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateStatus_EDBResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchBeneficiarySoapIn">
+    <wsdl:part name="parameters" element="tns:SearchBeneficiary" />
+  </wsdl:message>
+  <wsdl:message name="SearchBeneficiarySoapOut">
+    <wsdl:part name="parameters" element="tns:SearchBeneficiaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchBeneficiaryUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchMujammaBeneficiarySoapIn">
+    <wsdl:part name="parameters" element="tns:SearchMujammaBeneficiary" />
+  </wsdl:message>
+  <wsdl:message name="SearchMujammaBeneficiarySoapOut">
+    <wsdl:part name="parameters" element="tns:SearchMujammaBeneficiaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchMujammaBeneficiaryUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchFileNotOpenSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchFileNotOpen" />
+  </wsdl:message>
+  <wsdl:message name="SearchFileNotOpenSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchFileNotOpenResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchFileNotOpenUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchContractorDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchContractorDetails" />
+  </wsdl:message>
+  <wsdl:message name="SearchContractorDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchContractorDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchContractorDetailsUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchApplicantDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchApplicantDetails" />
+  </wsdl:message>
+  <wsdl:message name="SearchApplicantDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchApplicantDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchApplicantDetailsUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpLoanApprovalDetails_ApprovalDateSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchSzhpLoanApprovalDetails_ApprovalDate" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpLoanApprovalDetails_ApprovalDateSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchSzhpLoanApprovalDetails_ApprovalDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaHdrSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchSzhpRoozmaHdr" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaHdrSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchSzhpRoozmaHdrResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaHdrUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchSzhpRoozmaDetails" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchSzhpRoozmaDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchSzhpRoozmaDetailsUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVoucherIdSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateVoucherId" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVoucherIdSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateVoucherIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVoucherIdUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:message name="UpdateStatus_EDBSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateStatus_EDB" />
+  </wsdl:message>
+  <wsdl:message name="UpdateStatus_EDBSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateStatus_EDBResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateStatus_EDBUserCredentials">
+    <wsdl:part name="UserCredentials" element="tns:UserCredentials" />
+  </wsdl:message>
+  <wsdl:portType name="EmirateDevelopBankSoap">
+    <wsdl:operation name="Login">
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchBeneficiary">
+      <wsdl:input message="tns:SearchBeneficiarySoapIn" />
+      <wsdl:output message="tns:SearchBeneficiarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchMujammaBeneficiary">
+      <wsdl:input message="tns:SearchMujammaBeneficiarySoapIn" />
+      <wsdl:output message="tns:SearchMujammaBeneficiarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchFileNotOpen">
+      <wsdl:input message="tns:SearchFileNotOpenSoapIn" />
+      <wsdl:output message="tns:SearchFileNotOpenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchContractorDetails">
+      <wsdl:input message="tns:SearchContractorDetailsSoapIn" />
+      <wsdl:output message="tns:SearchContractorDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchApplicantDetails">
+      <wsdl:input message="tns:SearchApplicantDetailsSoapIn" />
+      <wsdl:output message="tns:SearchApplicantDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpLoanApprovalDetails_ApprovalDate">
+      <wsdl:input message="tns:SearchSzhpLoanApprovalDetails_ApprovalDateSoapIn" />
+      <wsdl:output message="tns:SearchSzhpLoanApprovalDetails_ApprovalDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaHdr">
+      <wsdl:input message="tns:SearchSzhpRoozmaHdrSoapIn" />
+      <wsdl:output message="tns:SearchSzhpRoozmaHdrSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaDetails">
+      <wsdl:input message="tns:SearchSzhpRoozmaDetailsSoapIn" />
+      <wsdl:output message="tns:SearchSzhpRoozmaDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVoucherId">
+      <wsdl:input message="tns:UpdateVoucherIdSoapIn" />
+      <wsdl:output message="tns:UpdateVoucherIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateStatus_EDB">
+      <wsdl:input message="tns:UpdateStatus_EDBSoapIn" />
+      <wsdl:output message="tns:UpdateStatus_EDBSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="EmirateDevelopBankSoap" type="tns:EmirateDevelopBankSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:LoginUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBeneficiary">
+      <soap:operation soapAction="http://tempuri.org/SearchBeneficiary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchBeneficiaryUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchMujammaBeneficiary">
+      <soap:operation soapAction="http://tempuri.org/SearchMujammaBeneficiary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchMujammaBeneficiaryUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchFileNotOpen">
+      <soap:operation soapAction="http://tempuri.org/SearchFileNotOpen" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchFileNotOpenUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchContractorDetails">
+      <soap:operation soapAction="http://tempuri.org/SearchContractorDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchContractorDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchApplicantDetails">
+      <soap:operation soapAction="http://tempuri.org/SearchApplicantDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchApplicantDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpLoanApprovalDetails_ApprovalDate">
+      <soap:operation soapAction="http://tempuri.org/SearchSzhpLoanApprovalDetails_ApprovalDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaHdr">
+      <soap:operation soapAction="http://tempuri.org/SearchSzhpRoozmaHdr" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchSzhpRoozmaHdrUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaDetails">
+      <soap:operation soapAction="http://tempuri.org/SearchSzhpRoozmaDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:SearchSzhpRoozmaDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVoucherId">
+      <soap:operation soapAction="http://tempuri.org/UpdateVoucherId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:UpdateVoucherIdUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateStatus_EDB">
+      <soap:operation soapAction="http://tempuri.org/UpdateStatus_EDB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+        <soap:header message="tns:UpdateStatus_EDBUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="EmirateDevelopBankSoap12" type="tns:EmirateDevelopBankSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="http://tempuri.org/Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:LoginUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchBeneficiary">
+      <soap12:operation soapAction="http://tempuri.org/SearchBeneficiary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchBeneficiaryUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchMujammaBeneficiary">
+      <soap12:operation soapAction="http://tempuri.org/SearchMujammaBeneficiary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchMujammaBeneficiaryUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchFileNotOpen">
+      <soap12:operation soapAction="http://tempuri.org/SearchFileNotOpen" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchFileNotOpenUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchContractorDetails">
+      <soap12:operation soapAction="http://tempuri.org/SearchContractorDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchContractorDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchApplicantDetails">
+      <soap12:operation soapAction="http://tempuri.org/SearchApplicantDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchApplicantDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpLoanApprovalDetails_ApprovalDate">
+      <soap12:operation soapAction="http://tempuri.org/SearchSzhpLoanApprovalDetails_ApprovalDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchSzhpLoanApprovalDetails_ApprovalDateUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaHdr">
+      <soap12:operation soapAction="http://tempuri.org/SearchSzhpRoozmaHdr" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchSzhpRoozmaHdrUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchSzhpRoozmaDetails">
+      <soap12:operation soapAction="http://tempuri.org/SearchSzhpRoozmaDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:SearchSzhpRoozmaDetailsUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVoucherId">
+      <soap12:operation soapAction="http://tempuri.org/UpdateVoucherId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:UpdateVoucherIdUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateStatus_EDB">
+      <soap12:operation soapAction="http://tempuri.org/UpdateStatus_EDB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+        <soap12:header message="tns:UpdateStatus_EDBUserCredentials" part="UserCredentials" use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EmirateDevelopBank">
+    <wsdl:port name="EmirateDevelopBankSoap" binding="tns:EmirateDevelopBankSoap">
+      <soap:address location="http://www.szhp.gov.ae:803/szAppIPhoneWS/EmirateDevelopBank.asmx" />
+    </wsdl:port>
+    <wsdl:port name="EmirateDevelopBankSoap12" binding="tns:EmirateDevelopBankSoap12">
+      <soap12:address location="http://www.szhp.gov.ae:803/szAppIPhoneWS/EmirateDevelopBank.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

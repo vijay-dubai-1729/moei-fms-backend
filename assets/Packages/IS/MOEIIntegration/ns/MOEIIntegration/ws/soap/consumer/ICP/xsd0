@@ -1,0 +1,5 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://id.gov.ae/ws/personInquiry" xmlns:pis="http://id.gov.ae/schema/personInquiry" attributeFormDefault="unqualified" elementFormDefault="unqualified" targetNamespace="http://id.gov.ae/ws/personInquiry">
+<xsd:import namespace="http://id.gov.ae/schema/personInquiry" schemaLocation="MOEIIntegration.ws.soap.consumer.ICP?xsd=xsd1"/>
+<xsd:element name="personInquiry" type="pis:PersonInquiryRequestType"/>
+<xsd:element name="personInquiryResponse" type="pis:PersonInquiryResponseType"/>
+</xsd:schema>

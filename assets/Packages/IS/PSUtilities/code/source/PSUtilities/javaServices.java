@@ -27,6 +27,70 @@ public final class javaServices
 
 
 
+	public static final void checkInput (IData pipeline)
+        throws ServiceException
+	{
+		// --- <<IS-START(checkInput)>> ---
+		// @sigtype java 3.5
+		IDataCursor cursor = pipeline.getCursor();
+		
+		// Get input string
+		String value = null;
+		if (cursor.first("value")) {
+		    value = (String) cursor.getValue();
+		}
+		
+		boolean matched = false;
+		
+		if (value != null && !value.isEmpty()) {
+		    // Normalize input: remove spaces, newlines, convert to uppercase
+		    String cleaned = value.replaceAll("\\s+", "")
+		                          .replaceAll("[\r\n]", "")
+		                          .toUpperCase();
+		
+		    // SQL injection keywords/patterns
+		    String[] sqlPatterns = {
+		        "SELECT", "INSERT", "UPDATE", "DELETE", "TRUNCATE", "DROP",
+		        "ALTER", "CREATE", "EXEC", "EXECUTE", "TABLE", "CHAR", "FROM",
+		        "WHERE", "OR", "AND", "=", "UNION", "JOIN"
+		    };
+		
+		    // Check for dangerous keywords
+		    for (String pattern : sqlPatterns) {
+		        if (cleaned.contains(pattern)) {
+		            matched = true;
+		            break;
+		        }
+		    }
+		
+		    // Detect CHAR(...) sequences explicitly
+		    if (!matched && cleaned.contains("CHAR(")) {
+		        matched = true;
+		    }
+		
+		    // Detect SQL comments: -- or /* */
+		    if (!matched && (cleaned.contains("--") || cleaned.contains("/*") || cleaned.contains("*/"))) {
+		        matched = true;
+		    }
+		
+		    // Detect UNION SELECT patterns
+		    if (!matched && cleaned.contains("UNIONSELECT")) {
+		        matched = true;
+		    }
+		}
+		
+		// Put result back in pipeline
+		cursor.insertAfter("matched", matched);
+		cursor.destroy();
+		
+			
+		// --- <<IS-END>> ---
+
+                
+	}
+
+
+
 	public static final void dateTimeFormat (IData pipeline)
         throws ServiceException
 	{

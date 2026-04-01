@@ -49,32 +49,61 @@ public final class javaService
 			HashMap<String, Object> summary = (HashMap<String, Object>) inputData.get("summary");
 			ArrayList<HashMap<String, Object>> seriesOutputList = new ArrayList<HashMap<String, Object>>();
 			Double totalSeriesValueCount = 0.0;
-			// Parsing Series and converting to Hour by multiplying with 3.6
+			Double totalLightValueCount = 0.0;
+			Double totalHeavyValueCount = 0.0;
+			Boolean isSumVarPresent = summary.containsKey("sum") ? true : false;
+			HashMap<String,Double> sumValues = new HashMap<String,Double>();
+			String infoMetricName = String.valueOf(((HashMap<String, Object>) inputData.get("info")).get("metric"));
+			
 			for(HashMap<String, Object> series : (ArrayList<HashMap<String, Object>>) inputData.get("series")) {
 				HashMap<String, Object> tempSeries = new HashMap<String, Object>();
 				String seriesName = String.valueOf(series.get("name"));
 				tempSeries.put("name", seriesName);
 				
 				ArrayList<HashMap<String, String>> valueOutputList = new ArrayList<HashMap<String, String>>();
-				List<List<Double>> inputValues = (List<List<Double>>) series.get("values");
-				for(List<Double> inputValue : inputValues) {
+				List<List<Object>> inputValues = (List<List<Object>>) series.get("values");
+				for(List<Object> inputValue : inputValues) {
 					HashMap<String, String> valueOutput = new HashMap<String, String>();
-					BigDecimal vehicleCount = (inputValue.get(1) != null && !inputValue.get(1).isNaN())
-						    ? new BigDecimal(inputValue.get(1)) : BigDecimal.ZERO;
-					valueOutput.put("time", new BigDecimal(inputValue.get(0)).toPlainString());
-					if(seriesName.contains("speed")) {
+					BigDecimal vehicleCount = new BigDecimal(toDouble(inputValue.get(1)));
+				    valueOutput.put("time", new BigDecimal(toDouble(inputValue.get(0))).toPlainString());
+					// Converting m/s to km/hr for speed
+					if(infoMetricName.toLowerCase().contains("speed")) {
 						vehicleCount = vehicleCount.multiply(new BigDecimal(3.6));
 					}
+					// Converting value to percentage for occupancy
+					if(infoMetricName.toLowerCase().contains("occupancy")) {
+						vehicleCount = vehicleCount.multiply(new BigDecimal(100));
+					}
 					vehicleCount = vehicleCount.setScale(2, RoundingMode.HALF_UP);
+					// If sum is not provided by Neuocar, summing up all the value for a series name
+					if(!isSumVarPresent) {
+						if(sumValues.containsKey(seriesName)) {
+							Double sumValue = sumValues.get(seriesName).doubleValue();
+							sumValues.put(seriesName, sumValue + vehicleCount.doubleValue());
+						} else {
+							sumValues.put(seriesName, vehicleCount.doubleValue());
+						}
+					}
 				    valueOutput.put("vehicle", vehicleCount.toPlainString());
+				    if(infoMetricName.toLowerCase().contains("density")){
+				    	valueOutput.put("label", getDensityLabel(vehicleCount.doubleValue()));
+				    }
 				    totalSeriesValueCount = totalSeriesValueCount + vehicleCount.doubleValue();
 					valueOutputList.add(valueOutput);
+				}
+				// getting the average of the series value
+				if(!isSumVarPresent) {
+					if(sumValues.containsKey(seriesName)) {
+						Double sumValue = sumValues.get(seriesName).doubleValue();
+						sumValues.put(seriesName, (sumValue / inputValues.size()));
+					}
 				}
 				tempSeries.put("values", valueOutputList);
 				seriesOutputList.add(tempSeries);
 			}
-			// 
-			if(String.valueOf(((HashMap<String, Object>) inputData.get("info")).get("metric")).toLowerCase().contains("speed")) {
+			// Converting the values in the summary object
+			if(infoMetricName.toLowerCase().contains("speed") || infoMetricName.toLowerCase().contains("occupancy")
+					|| infoMetricName.toLowerCase().contains("density")) {
 				for (Map.Entry<String, Object> entry : summary.entrySet()) {
 				    String key = entry.getKey();
 				    HashMap<String, Object> obj = (HashMap<String, Object>) entry.getValue();
@@ -83,14 +112,36 @@ public final class javaService
 				    	BigDecimal valEn = (en.getValue() != null)
 							    ? new BigDecimal(String.valueOf(en.getValue()))
 							    	    : BigDecimal.ZERO;
-				    	if(keyEn.toLowerCase().contains("speed")) {
+				    	if(infoMetricName.toLowerCase().contains("speed")) {
 				    		en.setValue(valEn.multiply(new BigDecimal(3.6)).setScale(2, RoundingMode.HALF_UP));
+				    	}
+				    	if(infoMetricName.toLowerCase().contains("occupancy")) {
+				    		en.setValue(valEn.multiply(new BigDecimal(100)).setScale(2, RoundingMode.HALF_UP));
+				    	}
+				    	// For vt-los, based on the value assigning the label
+				    	if(infoMetricName.toLowerCase().contains("density") && (key.toLowerCase().contains("avg") || key.toLowerCase().contains("latest"))) {
+				    		obj.put("label", getDensityLabel(valEn.doubleValue()));
 				    	}
 				    }
 				}
 			}
+			if(!isSumVarPresent) {
+				summary.put("sum", sumValues);
+			}
+			if(infoMetricName.toLowerCase().contains("vt-vol-byclass-lh")) {
+				BigDecimal lightDecimalValue = (((HashMap<String, Object>) summary.get("sum")).get("light") != null)
+					    ? new BigDecimal(String.valueOf(((HashMap<String, Object>) summary.get("sum")).get("light")))
+					    	    : BigDecimal.ZERO;
+				BigDecimal heavyDecimalValue = (((HashMap<String, Object>) summary.get("sum")).get("heavy") != null)
+					    ? new BigDecimal(String.valueOf(((HashMap<String, Object>) summary.get("sum")).get("heavy")))
+					    	    : BigDecimal.ZERO;
+				totalLightValueCount =  lightDecimalValue.doubleValue();
+				totalHeavyValueCount = heavyDecimalValue.doubleValue();
+		    }
 			inputData.put("series", seriesOutputList);
 			inputData.put("seriesCount", totalSeriesValueCount.toString());
+			inputData.put("totalLightValueCount", totalLightValueCount.toString());
+			inputData.put("totalHeavyValueCount", totalHeavyValueCount.toString());
 			
 			HashMap<String, Object> result = new HashMap<String, Object>();
 			result.put("output", inputData);
@@ -219,5 +270,31 @@ public final class javaService
 
                 
 	}
+
+	// --- <<IS-START-SHARED>> ---
+	public static final String getDensityLabel(Double value) {
+		if(value <= 7.5) return "A";
+		else if(value >= 7.5 && value <= 12.5) return "B";
+		else if(value <=18.5 && value >= 12.5) return "C";
+		else if(value <= 26.5 && value >=18.5) return "D";
+		else if(value >= 26.5 && value <= 42) return "E";
+		else if(value > 42) return "F";
+		return null;
+		
+	}
+	
+	private static double toDouble(Object val) {
+	    if (val == null) return 0.0;
+	    if (val instanceof Number) {
+	        double d = ((Number) val).doubleValue();
+	        return Double.isNaN(d) ? 0.0 : d;
+	    }
+	    try {
+	        return Double.parseDouble(String.valueOf(val));
+	    } catch (NumberFormatException e) {
+	        return 0.0;
+	    }
+	}
+	// --- <<IS-END-SHARED>> ---
 }
 

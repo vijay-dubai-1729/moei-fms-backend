@@ -35,7 +35,7 @@
           <record name="messageTypeFilterPair" javaclass="com.wm.util.Values">
             <value name="messageType">wm.prt.dispatch:ProcessTransitionVol</value>
             <null name="filter"/>
-            <value name="umFilter">( ProcessModelID = 'ViolationsProcess/CreateTickets' and ProcessModelVersion = '1' )  and  ( TargetStepID  in (  'S25', 'S32', 'S43', 'S37', 'S52', 'S24', 'S27', 'S50', 'S26', 'S30' )  ) </value>
+            <value name="umFilter">( ProcessModelID = 'ViolationsProcess/CreateTickets' and ProcessModelVersion = '1' )  and  ( TargetStepID  in (  'S32', 'S25', 'S27', 'S26', 'S23', 'S21', 'S22', 'S33', 'S24', 'S28' )  ) </value>
           </record>
           <value name="serviceName">wm.prt.dispatch:handleTransition</value>
           <value name="conditionName">Inbound transitions</value>
@@ -55,4 +55,5 @@
     <value name="priorityEnabled">false</value>
     <null name="namedObjectString"/>
   </record>
+  <value name="LOCK_REQUIRED">true</value>
 </Values>

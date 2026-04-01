@@ -1,0 +1,194 @@
+<WL5G3N0:definitions xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:WL5G3N2="http://www.moi.gov.ae/2023/common" xmlns:WL5G3N3="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService" xmlns:WL5G3N1="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema" name="getAccidentDetails_MOI" targetNamespace="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService">
+<WL5G3N0:documentation>This service is used to get vehicles accident information and traffic profile information based on TCG number.</WL5G3N0:documentation>
+  <WL5G3N0:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:common="http://www.moi.gov.ae/2023/common" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:tns="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns1="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentService" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata">
+            <xsd:import namespace="http://www.moi.gov.ae/2023/MOI/Traffic/AccidentServiceSchema" schemaLocation="MOEIIntegration.ws.soap.consumer.Vehicle?xsd=xsd1"/>
+            <xsd:import namespace="http://www.moi.gov.ae/2023/common" schemaLocation="MOEIIntegration.ws.soap.consumer.Vehicle?xsd=xsd0"/>
+          </xsd:schema>
+  </WL5G3N0:types>
+  <WL5G3N0:message name="GetVehicles_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehiclesRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetLookup_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetLookupResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetVehicles_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehiclesResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetPlateCombinations_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetPlateCombinationsRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetLookup_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetLookupRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetTrafficProfile_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetTrafficProfileRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetVehicleDetails_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehicleDetailsResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetTrafficProfile_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetTrafficProfileResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetVehicleAccidents_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehicleAccidentRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="badRequestMessage">
+    <WL5G3N0:part name="fault_badRequest" element="WL5G3N2:Errors">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetPlateCombinations_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetPlateCombinationsResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetVehicleDetails_inputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehicleDetailsRequest">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetVehicleAccidents_outputMessage">
+    <WL5G3N0:part name="parameters" element="WL5G3N1:GetVehicleAccidentResponse">
+    </WL5G3N0:part>
+  </WL5G3N0:message>
+  <WL5G3N0:portType name="IAccidentService">
+    <WL5G3N0:operation name="GetVehicleAccidents">
+      <WL5G3N0:input message="WL5G3N3:GetVehicleAccidents_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetVehicleAccidents_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetTrafficProfile">
+      <WL5G3N0:input message="WL5G3N3:GetTrafficProfile_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetTrafficProfile_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetVehicles">
+      <WL5G3N0:input message="WL5G3N3:GetVehicles_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetVehicles_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetVehicleDetails">
+      <WL5G3N0:input message="WL5G3N3:GetVehicleDetails_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetVehicleDetails_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetLookup">
+      <WL5G3N0:input message="WL5G3N3:GetLookup_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetLookup_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetPlateCombinations">
+      <WL5G3N0:input message="WL5G3N3:GetPlateCombinations_inputMessage">
+    </WL5G3N0:input>
+      <WL5G3N0:output message="WL5G3N3:GetPlateCombinations_outputMessage">
+    </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest" message="WL5G3N3:badRequestMessage">
+    </WL5G3N0:fault>
+    </WL5G3N0:operation>
+  </WL5G3N0:portType>
+  <WL5G3N0:binding name="AccidentService_binding" type="WL5G3N3:IAccidentService">
+    <WL5G3N4:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N0:operation name="GetVehicleAccidents">
+      <WL5G3N4:operation soapAction="GetVehicleAccidents"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetTrafficProfile">
+      <WL5G3N4:operation soapAction="GetTrafficProfile"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetVehicles">
+      <WL5G3N4:operation soapAction="GetVehicles"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetVehicleDetails">
+      <WL5G3N4:operation soapAction="GetVehicleDetails"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetLookup">
+      <WL5G3N4:operation soapAction="GetLookup"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetPlateCombinations">
+      <WL5G3N4:operation soapAction="GetPlateCombinations"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="badRequest">
+        <WL5G3N4:fault name="badRequest" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+  </WL5G3N0:binding>
+  <WL5G3N0:service name="EXT_Vehicle">
+    <WL5G3N0:port name="getAccidentDetails_MOIsoap12http" binding="WL5G3N3:AccidentService_binding">
+      <WL5G3N4:address location="http://TSME-APIGW:5555/ws/EXT_Vehicle.getAccidentDetails_MOIsoap12http/1.0"/>
+    </WL5G3N0:port>
+    <WL5G3N0:port name="getAccidentDetails_MOIsoap12http2" binding="WL5G3N3:AccidentService_binding">
+      <WL5G3N4:address location="http://TSME-APIGW:5555/ws/EXT_Vehicle/1.0"/>
+    </WL5G3N0:port>
+  </WL5G3N0:service>
+</WL5G3N0:definitions>
