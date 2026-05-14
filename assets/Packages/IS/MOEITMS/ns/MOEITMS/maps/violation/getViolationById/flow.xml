@@ -2234,6 +2234,7 @@
             <value name="field_name">results</value>
             <value name="field_type">record</value>
             <value name="field_dim">1</value>
+            <value name="wrapper_type">IData</value>
             <value name="nillable">true</value>
             <value name="form_qualified">false</value>
             <value name="is_global">false</value>
@@ -2260,6 +2261,7 @@
     <value name="field_name">getApplicableViolByIdOutput</value>
     <value name="field_type">record</value>
     <value name="field_dim">0</value>
+    <value name="wrapper_type">IData</value>
     <value name="nillable">true</value>
     <value name="form_qualified">false</value>
     <value name="is_global">false</value>
@@ -2293,6 +2295,7 @@
             <value name="field_name">results</value>
             <value name="field_type">record</value>
             <value name="field_dim">1</value>
+            <value name="wrapper_type">IData</value>
             <value name="nillable">true</value>
             <value name="form_qualified">false</value>
             <value name="is_global">false</value>
@@ -2376,6 +2379,39 @@
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
               </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TYPE_EN</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">TYPE_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">DESCRIPTION_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
             </array>
             <value name="modifiable">true</value>
           </record>
@@ -2418,6 +2454,15 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/getApplicableViolByIdOutput;2;0/results;2;1/APPLICABLE;3.1;0" TO="/violation;4;0;MOEITMS.documents.violation:ViolationDetails/violationTypes;4;1;MOEITMS.documents.violation:ViolationType/isApplicable;3.1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getApplicableViolByIdOutput;2;0/results;2;1/DESCRIPTION_AR;1;0" TO="/violation;4;0;MOEITMS.documents.violation:ViolationDetails/violationTypes;4;1;MOEITMS.documents.violation:ViolationType/fineDescriptionAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getApplicableViolByIdOutput;2;0/results;2;1/TYPE_AR;1;0" TO="/violation;4;0;MOEITMS.documents.violation:ViolationDetails/violationTypes;4;1;MOEITMS.documents.violation:ViolationType/typeAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getApplicableViolByIdOutput;2;0/results;2;1/TYPE_EN;1;0" TO="/violation;4;0;MOEITMS.documents.violation:ViolationDetails/violationTypes;4;1;MOEITMS.documents.violation:ViolationType/typeEn;1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>
