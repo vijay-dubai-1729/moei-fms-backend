@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <FLOW VERSION="3.0" CLEANUP="true">
+  <COMMENT></COMMENT>
 
   <!-- nodes -->
 
@@ -215,6 +216,51 @@
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
               </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">SERVICE_ID</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">CATEGORY_EN</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">CATEGORY_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">HAS_SUB_CATG</value>
+                <value name="field_type">object</value>
+                <value name="field_dim">0</value>
+                <value name="wrapper_type">java.lang.Boolean</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
             </array>
             <value name="modifiable">true</value>
           </record>
@@ -251,6 +297,18 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/getAllCategoriesOutput;2;0/results;2;1/TYPE_EN;1;0" TO="/output;4;1;MOEITMS.documents.dropDown:ViolationCategory/typeEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getAllCategoriesOutput;2;0/results;2;1/SERVICE_ID;1;0" TO="/output;4;1;MOEITMS.documents.dropDown:ViolationCategory/serviceId;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getAllCategoriesOutput;2;0/results;2;1/CATEGORY_EN;1;0" TO="/output;4;1;MOEITMS.documents.dropDown:ViolationCategory/categoryEn;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getAllCategoriesOutput;2;0/results;2;1/CATEGORY_AR;1;0" TO="/output;4;1;MOEITMS.documents.dropDown:ViolationCategory/categoryAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/getAllCategoriesOutput;2;0/results;2;1/HAS_SUB_CATG;3.1;0" TO="/output;4;1;MOEITMS.documents.dropDown:ViolationCategory/hasSubCategory;3.1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>

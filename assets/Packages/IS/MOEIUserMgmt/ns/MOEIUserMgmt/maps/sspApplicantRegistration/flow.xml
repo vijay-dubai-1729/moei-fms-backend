@@ -66,6 +66,17 @@
         <value name="is_global">false</value>
       </record>
       <record javaclass="com.wm.util.Values">
+        <value name="node_type">unknown</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
+        <value name="field_name">emailId</value>
+        <value name="field_type">string</value>
+        <value name="field_dim">0</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
         <value name="node_type">record</value>
         <value name="node_subtype">unknown</value>
         <value name="is_public">false</value>
@@ -77,17 +88,6 @@
         <value name="is_global">false</value>
         <value name="modifiable">true</value>
         <value name="rec_ref">MOEIMgmt.documents.applicantProfile:Applicant</value>
-      </record>
-      <record javaclass="com.wm.util.Values">
-        <value name="node_type">unknown</value>
-        <value name="node_subtype">unknown</value>
-        <value name="is_public">false</value>
-        <value name="field_name">emailId</value>
-        <value name="field_type">string</value>
-        <value name="field_dim">0</value>
-        <value name="nillable">true</value>
-        <value name="form_qualified">false</value>
-        <value name="is_global">false</value>
       </record>
       <record javaclass="com.wm.util.Values">
         <value name="node_type">record</value>
@@ -209,6 +209,9 @@
 
 <MAPCOPY FROM="/applicant;4;0;MOEIMgmt.documents.applicantProfile:Applicant/email;1;0" TO="/emailId;1;0">
 </MAPCOPY>
+
+<MAPDELETE FIELD="/applicant;4;0;MOEIMgmt.documents.applicantProfile:Applicant">
+</MAPDELETE>
 </MAP>
 </INVOKE>
 
@@ -515,19 +518,6 @@
         <value name="is_global">false</value>
       </record>
       <record javaclass="com.wm.util.Values">
-        <value name="node_type">record</value>
-        <value name="node_subtype">unknown</value>
-        <value name="is_public">false</value>
-        <value name="field_name">applicant</value>
-        <value name="field_type">recref</value>
-        <value name="field_dim">0</value>
-        <value name="nillable">true</value>
-        <value name="form_qualified">false</value>
-        <value name="is_global">false</value>
-        <value name="modifiable">true</value>
-        <value name="rec_ref">MOEIMgmt.documents.applicantProfile:Applicant</value>
-      </record>
-      <record javaclass="com.wm.util.Values">
         <value name="node_type">unknown</value>
         <value name="node_subtype">unknown</value>
         <value name="is_public">false</value>
@@ -617,6 +607,15 @@
 
 <MAPCOPY FROM="/userDetail;4;0;MOEIUserMgmt.documents:UserDetails/status;1;0" TO="/insertUserDetailsInput;2;0/STATUS;1;0">
 </MAPCOPY>
+
+<MAPCOPY FROM="/userDetail;4;0;MOEIUserMgmt.documents:UserDetails/UUID;1;0" TO="/insertUserDetailsInput;2;0/UUID;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/userType;1;0" TO="/insertUserDetailsInput;2;0/TYPE;1;0">
+</MAPCOPY>
+</MAP>
+
+<MAP MODE="OUTPUT">
 </MAP>
 </INVOKE>
 </SEQUENCE>

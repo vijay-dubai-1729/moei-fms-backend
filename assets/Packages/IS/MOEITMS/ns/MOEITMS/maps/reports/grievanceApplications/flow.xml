@@ -1494,6 +1494,17 @@
                 <value name="form_qualified">false</value>
                 <value name="is_global">false</value>
               </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">STATUS_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
             </array>
             <value name="modifiable">true</value>
           </record>
@@ -1566,6 +1577,9 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/grievanceApplicationsOutput;2;0/results;2;1/TOTAL_DISCOUNTED_FINE_AMT;1;0" TO="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/totalDiscountedAmt;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/grievanceApplicationsOutput;2;0/results;2;1/STATUS_AR;1;0" TO="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/statusAr;1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>
@@ -2732,9 +2746,6 @@
 <MAPCOPY FROM="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/comments;1;0" TO="/dataset;2;0/value;2;1/comments;1;0">
 </MAPCOPY>
 
-<MAPCOPY FROM="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/status;1;0" TO="/dataset;2;0/value;2;1/status;1;0">
-</MAPCOPY>
-
 <MAPCOPY FROM="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/waveOff;1;0" TO="/dataset;2;0/value;2;1/waveOff;1;0">
 </MAPCOPY>
 
@@ -2754,6 +2765,9 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/totalDiscountedAmt;1;0" TO="/dataset;2;0/value;2;1/totalDiscountedAmt;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/grievanceApplications;4;1;MOEITMS.documents.reports:GrievanceApplications/statusAr;1;0" TO="/dataset;2;0/value;2;1/status;1;0">
 </MAPCOPY>
 </MAP>
 

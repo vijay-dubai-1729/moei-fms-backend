@@ -1741,7 +1741,7 @@
   <DATA ENCODING="XMLValues" I18N="true">
 
 <Values version="2.0">
-  <value name="xml"> G.ID IS NULL</value>
+  <value name="xml">  G.ID IS NULL</value>
   <record name="type" javaclass="com.wm.util.Values">
     <value name="node_type">field</value>
     <value name="node_subtype">unknown</value>
@@ -2653,7 +2653,7 @@
   <DATA ENCODING="XMLValues" I18N="true">
 
 <Values version="2.0">
-  <value name="xml">30000</value>
+  <value name="xml">10000</value>
   <record name="type" javaclass="com.wm.util.Values">
     <value name="node_type">record</value>
     <value name="node_subtype">unknown</value>
@@ -2728,17 +2728,6 @@
             <value name="node_type">unknown</value>
             <value name="node_subtype">unknown</value>
             <value name="is_public">false</value>
-            <value name="field_name">query</value>
-            <value name="field_type">string</value>
-            <value name="field_dim">0</value>
-            <value name="nillable">true</value>
-            <value name="form_qualified">false</value>
-            <value name="is_global">false</value>
-          </record>
-          <record javaclass="com.wm.util.Values">
-            <value name="node_type">unknown</value>
-            <value name="node_subtype">unknown</value>
-            <value name="is_public">false</value>
             <value name="field_name">pageNumber</value>
             <value name="field_type">string</value>
             <value name="field_dim">0</value>
@@ -2751,6 +2740,17 @@
             <value name="node_subtype">unknown</value>
             <value name="is_public">false</value>
             <value name="field_name">pageSize</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">query</value>
             <value name="field_type">string</value>
             <value name="field_dim">0</value>
             <value name="nillable">true</value>
@@ -3076,17 +3076,6 @@
             <value name="node_type">unknown</value>
             <value name="node_subtype">unknown</value>
             <value name="is_public">false</value>
-            <value name="field_name">query</value>
-            <value name="field_type">string</value>
-            <value name="field_dim">0</value>
-            <value name="nillable">true</value>
-            <value name="form_qualified">false</value>
-            <value name="is_global">false</value>
-          </record>
-          <record javaclass="com.wm.util.Values">
-            <value name="node_type">unknown</value>
-            <value name="node_subtype">unknown</value>
-            <value name="is_public">false</value>
             <value name="field_name">pageNumber</value>
             <value name="field_type">string</value>
             <value name="field_dim">0</value>
@@ -3099,6 +3088,17 @@
             <value name="node_subtype">unknown</value>
             <value name="is_public">false</value>
             <value name="field_name">pageSize</value>
+            <value name="field_type">string</value>
+            <value name="field_dim">0</value>
+            <value name="nillable">true</value>
+            <value name="form_qualified">false</value>
+            <value name="is_global">false</value>
+          </record>
+          <record javaclass="com.wm.util.Values">
+            <value name="node_type">unknown</value>
+            <value name="node_subtype">unknown</value>
+            <value name="is_public">false</value>
+            <value name="field_name">query</value>
             <value name="field_type">string</value>
             <value name="field_dim">0</value>
             <value name="nillable">true</value>
@@ -3351,6 +3351,20 @@
         <value name="node_type">record</value>
         <value name="node_subtype">unknown</value>
         <value name="is_public">false</value>
+        <value name="field_name">generatedTickets</value>
+        <value name="field_type">recref</value>
+        <value name="field_dim">1</value>
+        <value name="nillable">true</value>
+        <value name="form_qualified">false</value>
+        <value name="is_global">false</value>
+        <value name="is_soap_array_encoding_used">false</value>
+        <value name="modifiable">true</value>
+        <value name="rec_ref">MOEITMS.documents.reports:GeneratedTickets</value>
+      </record>
+      <record javaclass="com.wm.util.Values">
+        <value name="node_type">record</value>
+        <value name="node_subtype">unknown</value>
+        <value name="is_public">false</value>
         <value name="field_name">generatedTicketsOutput</value>
         <value name="field_type">record</value>
         <value name="field_dim">0</value>
@@ -3376,7 +3390,6 @@
             <value name="field_name">results</value>
             <value name="field_type">record</value>
             <value name="field_dim">1</value>
-            <value name="wrapper_type">IData</value>
             <value name="nillable">true</value>
             <value name="form_qualified">false</value>
             <value name="is_global">false</value>
@@ -3387,20 +3400,6 @@
           </record>
         </array>
         <value name="modifiable">true</value>
-      </record>
-      <record javaclass="com.wm.util.Values">
-        <value name="node_type">record</value>
-        <value name="node_subtype">unknown</value>
-        <value name="is_public">false</value>
-        <value name="field_name">generatedTickets</value>
-        <value name="field_type">recref</value>
-        <value name="field_dim">1</value>
-        <value name="nillable">true</value>
-        <value name="form_qualified">false</value>
-        <value name="is_global">false</value>
-        <value name="is_soap_array_encoding_used">false</value>
-        <value name="modifiable">true</value>
-        <value name="rec_ref">MOEITMS.documents.reports:GeneratedTickets</value>
       </record>
     </array>
     <value name="modifiable">true</value>
@@ -3450,7 +3449,6 @@
             <value name="field_name">results</value>
             <value name="field_type">record</value>
             <value name="field_dim">1</value>
-            <value name="wrapper_type">IData</value>
             <value name="nillable">true</value>
             <value name="form_qualified">false</value>
             <value name="is_global">false</value>
@@ -3790,6 +3788,17 @@
                 <value name="node_type">unknown</value>
                 <value name="node_subtype">unknown</value>
                 <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_TYPE_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
                 <value name="field_name">VIOLATION_TYPE_ALL</value>
                 <value name="field_type">string</value>
                 <value name="field_dim">0</value>
@@ -3812,7 +3821,7 @@
                 <value name="node_type">unknown</value>
                 <value name="node_subtype">unknown</value>
                 <value name="is_public">false</value>
-                <value name="field_name">VIOLATION_TYPE_AR</value>
+                <value name="field_name">VIOLATION_DESC_AR</value>
                 <value name="field_type">string</value>
                 <value name="field_dim">0</value>
                 <value name="nillable">true</value>
@@ -3823,7 +3832,73 @@
                 <value name="node_type">unknown</value>
                 <value name="node_subtype">unknown</value>
                 <value name="is_public">false</value>
-                <value name="field_name">VIOLATION_DESC_AR</value>
+                <value name="field_name">DISCOUNTED_FINE_AMT_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_CATEGORY_STATIC_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">FINE_AMOUNT_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">FINAL_FINE_AMT_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">PAYMENT_STATUS_STATIC_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">VIOLATION_STATUS_STATIC_AR</value>
+                <value name="field_type">string</value>
+                <value name="field_dim">0</value>
+                <value name="nillable">true</value>
+                <value name="form_qualified">false</value>
+                <value name="is_global">false</value>
+              </record>
+              <record javaclass="com.wm.util.Values">
+                <value name="node_type">unknown</value>
+                <value name="node_subtype">unknown</value>
+                <value name="is_public">false</value>
+                <value name="field_name">HAS_GRIEVANCE_STATIC_AR</value>
                 <value name="field_type">string</value>
                 <value name="field_dim">0</value>
                 <value name="nillable">true</value>
@@ -3956,6 +4031,27 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/VIOLATION_DESC_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationDescAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/DISCOUNTED_FINE_AMT_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/discountedFineAmountAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/VIOLATION_CATEGORY_STATIC_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationCategoryAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/FINE_AMOUNT_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/fineAmountAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/FINAL_FINE_AMT_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/finalFineAmountAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/PAYMENT_STATUS_STATIC_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/paymentStatusAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/VIOLATION_STATUS_STATIC_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationStatusAr;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTicketsOutput;2;0/results;2;1/HAS_GRIEVANCE_STATIC_AR;1;0" TO="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/grievanceAr;1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>
@@ -4852,12 +4948,6 @@
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/ticketNo;1;0" TO="/dataset;2;0/value;2;1/ticketNo;1;0">
 </MAPCOPY>
 
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/fineAmount;1;0" TO="/dataset;2;0/value;2;1/fineAmount;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationCategory;1;0" TO="/dataset;2;0/value;2;1/violationCategory;1;0">
-</MAPCOPY>
-
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/cardIssue;1;0" TO="/dataset;2;0/value;2;1/cardIssue;1;0">
 </MAPCOPY>
 
@@ -4873,19 +4963,10 @@
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/tradeLicNo;1;0" TO="/dataset;2;0/value;2;1/tradeLicNo;1;0">
 </MAPCOPY>
 
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/paymentStatus;1;0" TO="/dataset;2;0/value;2;1/paymentStatus;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/finalFineAmt;1;0" TO="/dataset;2;0/value;2;1/finalFineAmt;1;0">
-</MAPCOPY>
-
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/emirateEn;1;0" TO="/dataset;2;0/value;2;1/emirateEn;1;0">
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/emirateAr;1;0" TO="/dataset;2;0/value;2;1/emirateAr;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationStatus;1;0" TO="/dataset;2;0/value;2;1/violationStatus;1;0">
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/waiveOff;1;0" TO="/dataset;2;0/value;2;1/waiveOff;1;0">
@@ -4895,12 +4976,6 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/tradeLicExpiry;1;0" TO="/dataset;2;0/value;2;1/tradeLicExpiry;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/discountedFineAmt;1;0" TO="/dataset;2;0/value;2;1/discountedFineAmt;1;0">
-</MAPCOPY>
-
-<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/hasGrievance;1;0" TO="/dataset;2;0/value;2;1/hasGrievance;1;0">
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/tradeLicStatus;1;0" TO="/dataset;2;0/value;2;1/tradeLicStatus;1;0">
@@ -4922,6 +4997,27 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationDescAr;1;0" TO="/dataset;2;0/value;2;1/violationDesc;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/paymentStatusAr;1;0" TO="/dataset;2;0/value;2;1/paymentStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/finalFineAmountAr;1;0" TO="/dataset;2;0/value;2;1/finalFineAmt;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/discountedFineAmountAr;1;0" TO="/dataset;2;0/value;2;1/discountedFineAmt;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationCategoryAr;1;0" TO="/dataset;2;0/value;2;1/violationCategory;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/fineAmountAr;1;0" TO="/dataset;2;0/value;2;1/fineAmount;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/violationStatusAr;1;0" TO="/dataset;2;0/value;2;1/violationStatus;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/generatedTickets;4;1;MOEITMS.documents.reports:GeneratedTickets/grievanceAr;1;0" TO="/dataset;2;0/value;2;1/hasGrievance;1;0">
 </MAPCOPY>
 </MAP>
 

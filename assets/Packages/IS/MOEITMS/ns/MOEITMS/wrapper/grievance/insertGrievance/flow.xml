@@ -350,9 +350,6 @@
 
   <!-- nodes -->
 
-<MAPCOPY FROM="/grievance;4;0;MOEITMS.documents.grievance:Grievance" TO="/output;4;0;MOEITMS.documents.grievance:Grievance">
-</MAPCOPY>
-
 <MAPDELETE FIELD="/grievance;4;0;MOEITMS.documents.grievance:Grievance">
 </MAPDELETE>
 
@@ -369,6 +366,9 @@
 </MAPCOPY>
 
 <MAPCOPY FROM="/status;4;0;Common.documents:Status/messageCode;1;0" TO="/errors;4;1;pub.rest.jsonapi:errorTemplate/title;1;0">
+</MAPCOPY>
+
+<MAPCOPY FROM="/grievance;4;0;MOEITMS.documents.grievance:Grievance/id;1;0" TO="/output;4;0;MOEITMS.documents.grievance:Grievance/id;1;0">
 </MAPCOPY>
 </MAP>
 </INVOKE>

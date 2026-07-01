@@ -154,7 +154,7 @@
         <record name="ViolationTypeCode" javaclass="com.wm.util.Values">
           <value name="name">ViolationTypeCode</value>
           <value name="source">QUERY</value>
-          <value name="type">INTEGER</value>
+          <value name="type">STRING</value>
           <null name="description"/>
           <Boolean name="isRequired">true</Boolean>
           <Boolean name="isArray">false</Boolean>
@@ -291,6 +291,18 @@
         </record>
         <record name="colourCode" javaclass="com.wm.util.Values">
           <value name="name">colourCode</value>
+          <value name="source">QUERY</value>
+          <value name="type">STRING</value>
+          <null name="description"/>
+          <Boolean name="isRequired">false</Boolean>
+          <Boolean name="isArray">false</Boolean>
+          <null name="defaultValue"/>
+          <null name="refDefinition"/>
+          <null name="definitionName"/>
+          <Boolean name="includeInRad">true</Boolean>
+        </record>
+        <record name="ViolationID" javaclass="com.wm.util.Values">
+          <value name="name">ViolationID</value>
           <value name="source">QUERY</value>
           <value name="type">STRING</value>
           <null name="description"/>

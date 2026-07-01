@@ -149,7 +149,9 @@ public final class javaService
 			IDataUtil.put( pipelineCursor1, "outputJson", mapper.writeValueAsString(result));
 			pipelineCursor1.destroy(); 
 		}catch (Exception e) {
-			
+			IDataCursor pipelineCursor1 = pipeline.getCursor();
+			IDataUtil.put( pipelineCursor1, "outputJson", e.getMessage());
+			pipelineCursor1.destroy();
 		}
 			
 		// --- <<IS-END>> ---
